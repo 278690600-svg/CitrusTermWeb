@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CitrusTerm Lab — Intelligence, without the cloud</title>
+  <meta name="description" content="CitrusTerm Lab builds local-first AI tools: a workspace, a desktop island, and an AI-native editor core. You choose the model. Your data stays on your machine.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CitrusTerm Lab — Intelligence, without the cloud">
+  <meta property="og:description" content="A local-first AI tool stack: workspace, desktop island, and an AI-native editor core.">
+  <meta property="og:image" content="assets/img/logo.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="topbar" role="region" aria-label="Site announcement" data-en-aria="Site announcement" data-zh-aria="????">
+    <div class="container topbar-inner">
+      <div class="topbar-note">
+        <span class="dot" aria-hidden="true"></span>
+        <strong data-i18n="topbar.home.title">CitrusTerm Island v1.4.0 is out</strong>
+        <span data-i18n="topbar.home.sub">Windows · Linux · macOS</span>
+        <a href="products.html#island" data-i18n="topbar.home.cta">See what's new →</a>
+      </div>
+      <div class="topbar-actions">
+        <span>LOCAL-FIRST · ZERO TELEMETRY</span>
+        <button class="topbar-close" type="button" aria-label="Dismiss announcement" data-en-aria="Dismiss announcement" data-zh-aria="????">?</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="CitrusTerm local compute stack diagram">
+        <img src="assets/img/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name">
+          <b>CitrusTerm</b>
+          <span>LOCAL-FIRST AI LAB</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation" data-en-aria="Primary navigation" data-zh-aria="???">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="products.html" data-nav="products" data-i18n="nav.products">Products</a>
+        <a href="lab.html" data-nav="lab" data-i18n="nav.lab">Lab</a>
+        <a href="contact.html" data-nav="contact" data-i18n="nav.contact">About &amp; Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="topbar-close" type="button" aria-label="Dismiss announcement" data-en-aria="Dismiss announcement" data-zh-aria="????">?</button>
+        <a class="icon-btn" href="https://github.com/278690600-svg" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        </a>
+        <a class="btn btn--primary btn--sm" href="products.html#get">
+          <span data-i18n="nav.get">Get the apps</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-en-aria="Open menu" data-zh-aria="????">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-panel" id="mobileMenu" inert>
+    <nav aria-label="Mobile navigation" data-en-aria="Mobile navigation" data-zh-aria="????">
+      <a href="index.html" data-nav="home"><small>01</small><span data-i18n="nav.home">Home</span></a>
+      <a href="products.html" data-nav="products"><small>02</small><span data-i18n="nav.products">Products</span></a>
+      <a href="lab.html" data-nav="lab"><small>03</small><span data-i18n="nav.lab">Lab</span></a>
+      <a href="contact.html" data-nav="contact"><small>04</small><span data-i18n="nav.contact">About &amp; Contact</span></a>
+    </nav>
+    <div class="mobile-panel-foot" role="region" aria-label="Menu footer" data-en-aria="Menu footer" data-zh-aria="????">
+      <span>LOCAL-FIRST · ZERO TELEMETRY</span>
+      <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="glow glow--orange"></div>
+        <div class="glow glow--violet"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-tag">
+            <span class="pulse" aria-hidden="true"></span>
+            <b data-i18n="hero.tag">LOCAL-FIRST AI TOOLING</b>
+            <span class="sep">/</span>
+            OPEN CORE
+          </span>
+
+          <h1>
+            <span class="line" data-i18n="hero.h1a">Intelligence,</span>
+            <span class="line"><span class="accent" data-i18n="hero.h1b">without the cloud</span><span class="punct">.</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            <span data-i18n-html="hero.sub">CitrusTerm Lab builds a local-first AI tool stack: an AI workspace, a desktop island, and an AI-native editor core. <b>You choose the model. Your data stays on your machine.</b></span>
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="products.html">
+              <span data-i18n="hero.cta1">Explore products</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="lab.html">
+              <span data-i18n="hero.cta2">Enter the lab</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hm">
+              <div class="hm-value">03<span>/</span> PRODUCTS</div>
+              <div class="hm-label" data-i18n="hero.m1">A shared local core</div>
+            </div>
+            <div class="hm">
+              <div class="hm-value">00<span>%</span> CLOUD</div>
+              <div class="hm-label" data-i18n="hero.m2">No server by default</div>
+            </div>
+            <div class="hm">
+              <div class="hm-value">05<span>+</span> PROVIDERS</div>
+              <div class="hm-label" data-i18n="hero.m3">Switch local & cloud models freely</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="orb" role="group" aria-label="CitrusTerm local compute stack diagram">
+            <div class="orb-stage">
+              <svg class="orb-svg" viewBox="0 0 600 600" aria-hidden="true">
+                <defs>
+                  <radialGradient id="coreGrad" cx="50%" cy="40%" r="60%">
+                    <stop offset="0" stop-color="#ffe8d6"/>
+                    <stop offset="0.55" stop-color="#fff4ec"/>
+                    <stop offset="1" stop-color="#fffaf6"/>
+                  </radialGradient>
+                  <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#ff7a1a" stop-opacity=".8"/>
+                    <stop offset="0.55" stop-color="#ff7a1a" stop-opacity=".12"/>
+                    <stop offset="1" stop-color="#8b7cff" stop-opacity=".35"/>
+                  </linearGradient>
+                </defs>
+
+                <circle cx="300" cy="300" r="288" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+                <circle cx="300" cy="300" r="282" fill="none" stroke="#ff7a1a" stroke-opacity=".3" stroke-width="1" stroke-dasharray="1 7" class="orb-tick"/>
+                <circle cx="300" cy="300" r="228" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-dasharray="2 9"/>
+                <circle cx="300" cy="300" r="168" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+
+                <g class="orb-rotor">
+                  <g stroke="#ff7a1a" stroke-opacity=".11">
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(0 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(30 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(60 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(90 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(120 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(150 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(180 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(210 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(240 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(270 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(300 300 300)"/>
+                    <line x1="300" y1="66" x2="300" y2="174" transform="rotate(330 300 300)"/>
+                  </g>
+                  <g stroke="#ffffff" stroke-opacity=".2">
+                    <line x1="300" y1="15" x2="300" y2="24" transform="rotate(15 300 300)"/>
+                    <line x1="300" y1="15" x2="300" y2="24" transform="rotate(75 300 300)"/>
+                    <line x1="300" y1="15" x2="300" y2="24" transform="rotate(135 300 300)"/>
+                    <line x1="300" y1="15" x2="300" y2="24" transform="rotate(195 300 300)"/>
+                    <line x1="300" y1="15" x2="300" y2="24" transform="rotate(255 300 300)"/>
+                    <line x1="300" y1="15" x2="300" y2="24" transform="rotate(315 300 300)"/>
+                  </g>
+                </g>
+
+                <g class="orb-rotor--slow">
+                  <path d="M300 72 A228 228 0 0 1 528 300" fill="none" stroke="url(#arcGrad)" stroke-width="1.5"/>
+                  <path d="M300 528 A228 228 0 0 1 72 300" fill="none" stroke="#8b7cff" stroke-opacity=".22" stroke-width="1"/>
+                </g>
+
+                <circle cx="520" cy="132" r="3.5" fill="#ff7a1a"/>
+                <circle cx="520" cy="132" r="9" fill="none" stroke="#ff7a1a" stroke-opacity=".22"/>
+                <circle cx="426" cy="536" r="3" fill="#8b7cff"/>
+                <circle cx="426" cy="536" r="8" fill="none" stroke="#8b7cff" stroke-opacity=".22"/>
+                <circle cx="30" cy="356" r="3" fill="#ff7a1a"/>
+                <circle cx="30" cy="356" r="8" fill="none" stroke="#ff7a1a" stroke-opacity=".22"/>
+
+                <g class="orb-core">
+                  <circle cx="300" cy="300" r="78" fill="url(#coreGrad)" stroke="#ff7a1a" stroke-opacity=".3"/>
+                  <circle cx="300" cy="300" r="60" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+                  <g stroke-linecap="round">
+                    <path d="M282 311 296 290" stroke="#ff7a1a" stroke-width="6"/>
+                    <path d="M295 311 309 290" stroke="#c2410c" stroke-width="6"/>
+                    <path d="M281 324h29" stroke="#ff7a1a" stroke-width="6"/>
+                    <circle cx="310" cy="287" r="2.4" fill="#ff7a1a"/>
+                  </g>
+                </g>
+
+                <text x="300" y="410" text-anchor="middle" fill="#5c636d" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="3">LOCAL CORE</text>
+                <text x="300" y="190" text-anchor="middle" fill="#5c636d" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="2">0 BYTES OUT</text>
+              </svg>
+
+              <div class="orb-corner orb-corner--tl" aria-hidden="true"></div>
+              <div class="orb-corner orb-corner--tr" aria-hidden="true"></div>
+              <div class="orb-corner orb-corner--bl" aria-hidden="true"></div>
+              <div class="orb-corner orb-corner--br" aria-hidden="true"></div>
+
+              <div class="orb-hud orb-hud--tl">
+                <b>CITRUS CORE</b>
+                <span>BUILD 2026.12</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="orb-hud orb-hud--br">
+                <span>UPLINK 0 B</span>
+                <b>MODE: LOCAL</b>
+                <i aria-hidden="true"></i>
+              </div>
+
+              <a class="orb-node orb-node--a" href="products.html#citrusterm">
+                <span class="num">01</span>
+                <span class="meta"><b>CITRUSTERM</b><span>WORKSPACE</span></span>
+              </a>
+              <a class="orb-node orb-node--b" href="products.html#island">
+                <span class="num">02</span>
+                <span class="meta"><b>ISLAND</b><span>DESKTOP LAYER</span></span>
+              </a>
+              <a class="orb-node orb-node--c" href="products.html#ide">
+                <span class="num">03</span>
+                <span class="meta"><b>IDE</b><span>DEV KERNEL</span></span>
+              </a>
+
+              <span class="orb-caption">FIG.01 — LOCAL-FIRST COMPUTE STACK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">LOCAL-FIRST</span>
+        <span class="marquee-item">MCP NATIVE</span>
+        <span class="marquee-item">OLLAMA / LM STUDIO</span>
+        <span class="marquee-item">ZERO TELEMETRY</span>
+        <span class="marquee-item">SQLITE</span>
+        <span class="marquee-item">ELECTRON + TAURI</span>
+        <span class="marquee-item">RUST KERNEL</span>
+        <span class="marquee-item">OPEN CORE</span>
+        <span class="marquee-item">CROSS-PLATFORM</span>
+        <span class="marquee-item">LOCAL-FIRST</span>
+        <span class="marquee-item">MCP NATIVE</span>
+        <span class="marquee-item">OLLAMA / LM STUDIO</span>
+        <span class="marquee-item">ZERO TELEMETRY</span>
+        <span class="marquee-item">SQLITE</span>
+        <span class="marquee-item">ELECTRON + TAURI</span>
+        <span class="marquee-item">RUST KERNEL</span>
+        <span class="marquee-item">OPEN CORE</span>
+        <span class="marquee-item">CROSS-PLATFORM</span>
+      </div>
+    </div>
+
+    <!-- STATEMENT + STATS -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="statement reveal">
+          <h2 data-en-html="AI power should feel like a tool you own ? <br><b>fast, private, and always there.</b>" data-zh-html="?????????????<b>?????????????</b>">AI power should feel like a tool you own ? <br><b>fast, private, and always there.</b></h2>
+          <p>
+            <span data-en="From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work." data-zh="<span data-en="From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work." data-zh="??????????????????????????????????????????????">From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work.</span>">From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work.</span>
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="stat-value" data-count="3">3</div>
+            <div class="stat-label" data-i18n="stat.1">PRODUCT LINES</div>
+          </div>
+          <div class="stat reveal" data-delay="1">
+            <div class="stat-value" data-count="9">9</div>
+            <div class="stat-label" data-i18n="stat.2">FILE FORMATS</div>
+          </div>
+          <div class="stat reveal" data-delay="2">
+            <div class="stat-value" data-count="12">12<span class="suffix">+</span></div>
+            <div class="stat-label" data-i18n="stat.3">OCR LANGUAGES</div>
+          </div>
+          <div class="stat reveal" data-delay="3">
+            <div class="stat-value" data-count="5">5</div>
+            <div class="stat-label" data-i18n="stat.4">DATABASES</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">PRODUCT MATRIX</span>
+            <h2 class="section-title" data-i18n-html="home.products.title">Three products.<br><em>One local stack.</em></h2>
+          </div>
+          <div>
+            <p class="lead" data-i18n="home.products.lead">Each ships on its own and shares the same local-first idea: swappable models, on-device data, open core.</p>
+            <div style="margin-top:20px">
+              <a class="link-arrow" href="products.html">
+                <span data-i18n="home.allProducts">View all products</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 01 CitrusTerm -->
+        <article class="product reveal">
+          <div class="product-copy">
+            <div class="product-head">
+              <span class="idx">01</span>
+              <span class="rule" aria-hidden="true"></span>
+              <span>WORKSPACE</span>
+            </div>
+            <h3 class="product-title">Citrus<span>Term</span></h3>
+            <p class="product-tagline" data-i18n="p1.tag">A local-first AI workspace</p>
+            <p class="product-desc" data-i18n="p1.desc">Chat, documents, sheets, slides, conversion, OCR, and database analysis in one lightweight workspace. Connect Ollama / LM Studio or cloud models. Everything stays in local SQLite by default.</p>
+            <ul class="feature-list">
+              <li data-i18n="p1.f1">Rich docs + AI writing</li>
+              <li data-i18n="p1.f2">Spreadsheet formula engine</li>
+              <li data-i18n="p1.f3">Native PPTX export</li>
+              <li data-i18n="p1.f4">9-format batch conversion</li>
+              <li data-i18n="p1.f5">Multilingual OCR</li>
+              <li data-i18n="p1.f6">Text-to-SQL analysis</li>
+            </ul>
+            <div class="product-foot">
+              <a class="link-arrow" href="products.html#citrusterm">
+                <span data-i18n="p1.cta">See full capabilities</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <span class="product-meta">AGPL-3.0 ? <span data-i18n="license.commercial">Commercial license</span></span>
+            </div>
+          </div>
+
+          <div class="product-visual visual">
+            <div class="visual-frame">
+              <div class="app-window" aria-hidden="true">
+                <div class="aw-bar">
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                  <span class="aw-title">CitrusTerm ? research-notes.citrus</span>
+                  <span class="aw-badge">LOCAL</span>
+                </div>
+                <div class="aw-body">
+                  <div class="aw-rail">
+                    <i class="is-active"></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="aw-list">
+                    <div class="aw-list-label">Workspace</div>
+                    <div class="aw-list-item is-active"><span>Research notes</span><em>DOC</em></div>
+                    <div class="aw-list-item"><span>Q3 budget</span><em>XLS</em></div>
+                    <div class="aw-list-item"><span>Roadmap deck</span><em>PPT</em></div>
+                    <div class="aw-list-item"><span>Convert center</span><em>9</em></div>
+                    <div class="aw-list-item"><span>OCR scan</span><em>12+</em></div>
+                    <div class="aw-list-item"><span>Data connect</span><em>SQL</em></div>
+                  </div>
+                  <div class="aw-main">
+                    <div class="aw-doc-title">Local-first AI workspace</div>
+                    <div class="aw-doc-sub">A calm place for writing, data, and models.</div>
+                    <div class="aw-doc-line"></div>
+                    <div class="aw-doc-line" style="width:92%"></div>
+                    <div class="aw-doc-line" style="width:78%"></div>
+                    <div class="aw-doc-line accent" style="width:84%"></div>
+                    <div class="aw-doc-line" style="width:66%"></div>
+                  </div>
+                  <div class="aw-chat">
+                    <div class="aw-chat-head"><span class="dot"></span>Local model / online</div>
+                    <div class="aw-bubble aw-bubble--user">Summarize this doc into 3 slides.</div>
+                    <div class="aw-bubble aw-bubble--ai">Done. Generated an outline and exported a native PPTX ? saved locally.</div>
+                    <div class="aw-compose">Ask anything?</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 Island -->
+        <article class="product reveal">
+          <div class="product-visual visual">
+            <div class="visual-frame">
+              <img class="island-shot" src="assets/img/island-showcase.webp" alt="CitrusTerm Island desktop companion showing media controls and tools" loading="lazy" width="900" height="700">
+            </div>
+          </div>
+          <div class="product-copy">
+            <div class="product-head">
+              <span class="idx">02</span>
+              <span class="rule" aria-hidden="true"></span>
+              <span>DESKTOP LAYER</span>
+            </div>
+            <h3 class="product-title">CitrusTerm <span>Island</span></h3>
+            <p class="product-tagline" data-i18n="p2.tag">A tool layer at the edge of your desktop</p>
+            <p class="product-desc" data-i18n="p2.desc">A translucent capsule that stays out of your way. Media controls, system stats, clipboard, notes, and a focus timer ? right where you work. Tauri + Rust, lightweight and cross-platform.</p>
+            <ul class="feature-list">
+              <li data-i18n="p2.f1">Now Playing + lyrics</li>
+              <li data-i18n="p2.f2">System monitor</li>
+              <li data-i18n="p2.f3">Clipboard history</li>
+              <li data-i18n="p2.f4">Pomodoro timer</li>
+              <li data-i18n="p2.f5">Notes / files</li>
+              <li data-i18n="p2.f6">4 languages</li>
+            </ul>
+            <div class="product-foot">
+              <a class="link-arrow" href="products.html#island">
+                <span data-i18n="p2.cta">Explore Island</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <span class="product-meta">Apache-2.0 ? <span data-i18n="license.free">Free &amp; open source</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 IDE -->
+        <article class="product reveal">
+          <div class="product-copy">
+            <div class="product-head">
+              <span class="idx">03</span>
+              <span class="rule" aria-hidden="true"></span>
+              <span>DEV KERNEL</span>
+            </div>
+            <h3 class="product-title">CitrusTerm <span>IDE</span></h3>
+            <p class="product-tagline" data-i18n="p3.tag">An editor core built for AI workflows</p>
+            <p class="product-desc" data-i18n="p3.desc">An independent distribution on VS Code OSS. Familiar editing, with local models, code understanding, and clear safety boundaries built into the core ? not bolted on as a plugin.</p>
+            <ul class="feature-list">
+              <li data-i18n="p3.f1">VS Code OSS base</li>
+              <li data-i18n="p3.f2">Local model chat</li>
+              <li data-i18n="p3.f3">Agent / MCP ready</li>
+              <li data-i18n="p3.f4">Codebase indexing</li>
+              <li data-i18n="p3.f5">Auditable boundaries</li>
+              <li data-i18n="p3.f6">Plugin extensions</li>
+            </ul>
+            <div class="product-foot">
+              <a class="link-arrow" href="products.html#ide">
+                <span data-i18n="p3.cta">See the roadmap</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <span class="product-meta">MIT ? <span data-i18n="license.open">Open shell</span></span>
+            </div>
+          </div>
+
+          <div class="product-visual visual">
+            <div class="visual-frame">
+              <div class="code-window" aria-hidden="true">
+                <div class="cw-bar">
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                  <span class="cw-tab is-active">agent.rs</span>
+                  <span class="cw-tab">mcp.json</span>
+                  <span class="cw-spacer"></span>
+                  <span class="cw-branch">main</span>
+                </div>
+                <div class="cw-body">
+                  <div class="cw-code">
+<pre><span class="gutter"> 1</span><span class="tok-k">use</span> citrus::agent::{Agent, Tool};
+<span class="gutter"> 2</span>
+<span class="gutter"> 3</span><span class="tok-k">fn</span> <span class="tok-f">main</span>() -&gt; <span class="tok-t">Result</span>&lt;()&gt; {
+<span class="gutter"> 4</span>    <span class="tok-k">let</span> model = <span class="tok-t">Model</span>::<span class="tok-f">local</span>(<span class="tok-s">"ollama/qwen"</span>);
+<span class="gutter"> 5</span>    <span class="tok-k">let</span> <span class="tok-k">mut</span> index = <span class="tok-t">Index</span>::<span class="tok-f">open</span>(<span class="tok-s">"local"</span>)?;
+<span class="gutter"> 6</span>    index.<span class="tok-f">scan</span>(<span class="tok-n">12_480</span>)?;
+<span class="gutter"> 7</span>
+<span class="gutter"> 8</span>    <span class="tok-k">let</span> agent = <span class="tok-t">Agent</span>::<span class="tok-f">new</span>(model)
+<span class="gutter"> 9</span>        .<span class="tok-f">tool</span>(<span class="tok-t">Tool</span>::fs())
+<span class="gutter">10</span>        .<span class="tok-f">tool</span>(<span class="tok-t">Tool</span>::shell());
+<span class="gutter">11</span>
+<span class="gutter">12</span>    agent.<span class="tok-f">run</span>(<span class="tok-s">"Refactor auth"</span>)?;
+<span class="gutter">13</span>    <span class="tok-t">Ok</span>(())
+<span class="gutter">14</span>}</pre>
+                  </div>
+                  <div class="cw-aside">
+                    <div class="cw-aside-head"><span class="dot"></span>Agent / local</div>
+                    <div class="cw-aside-line muted">indexed 12,480 files</div>
+                    <div class="cw-aside-line">plan: 3 steps</div>
+                    <div class="cw-aside-line muted">no cloud requests</div>
+                    <div class="cw-diff">
+                      <div class="del">- index.scan()?;</div>
+                      <div class="add">+ index.scan(12_480)?;</div>
+                      <div class="add">+ watcher.spawn()?;</div>
+                    </div>
+                    <div class="cw-aside-line ok" style="margin-top:auto;">? tests passing</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section section--soft">
+      <div class="container arch">
+        <div class="arch-copy reveal">
+          <span class="eyebrow" data-i18n="home.arch.kicker">ARCHITECTURE</span>
+          <h2 class="section-title" data-i18n-html="home.arch.title">Not a chat wrapper.<br><em>A local tool stack.</em></h2>
+          <p data-i18n="home.arch.lead">From model access to file processing, the key work happens on your machine. Cloud is optional, never required.</p>
+          <div class="arch-note">
+            <div>DATA <span>?</span> LOCAL SQLITE / FS</div>
+            <div>MODELS <span>?</span> OLLAMA / LM STUDIO / API</div>
+            <div>TRANSPORT <span>?</span> MCP / JSON-RPC</div>
+            <div>TELEMETRY <span>?</span> NONE</div>
+          </div>
+          <div style="margin-top:28px">
+            <a class="link-arrow" href="lab.html">
+              <span data-i18n="home.arch.cta">Enter the lab</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="layers reveal" data-delay="1">
+          <div class="layer layer--accent">
+            <div class="layer-num">L3</div>
+            <div><div class="layer-name">Experience</div><div class="layer-desc" data-i18n="l3.desc">Workspace / Island / IDE ? three interfaces, one philosophy.</div></div>
+            <div class="layer-tags"><span>CitrusTerm</span><span>Island</span><span>IDE</span></div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">L2</div>
+            <div><div class="layer-name">Orchestration</div><div class="layer-desc" data-i18n="l2.desc">MCP tools, file pipeline, OCR, formula engine, Text-to-SQL.</div></div>
+            <div class="layer-tags"><span>MCP</span><span>OCR</span><span>SQL</span></div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">L1</div>
+            <div><div class="layer-name">Model layer</div><div class="layer-desc" data-i18n="l1.desc">Local and cloud models behind one call boundary.</div></div>
+            <div class="layer-tags"><span>Ollama</span><span>LM Studio</span><span>API</span></div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">L0</div>
+            <div><div class="layer-name">Local data</div><div class="layer-desc" data-i18n="l0.desc">SQLite, file system, system APIs. Your data never leaves by default.</div></div>
+            <div class="layer-tags"><span>SQLite</span><span>FS</span><span>Local</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="home.principles.kicker">PRINCIPLES</span>
+            <h2 class="section-title" data-i18n-html="home.principles.title">Draw the line first.<br><em>Then ship features.</em></h2>
+          </div>
+          <div>
+            <p class="lead" data-i18n="home.principles.lead">We don't ship a cloud account before we ship value. Boundaries on data, models, and openness come first.</p>
+          </div>
+        </div>
+
+        <div class="principles">
+          <div class="principle reveal">
+            <span class="p-num">01</span>
+            <span class="p-glyph">/LOCAL</span>
+            <h3 class="p-title" data-i18n="pr1.t">Local-first</h3>
+            <p class="p-desc" data-i18n="pr1.d">Writes go to local SQLite and the file system by default. Sync is optional, never a prerequisite.</p>
+          </div>
+          <div class="principle reveal" data-delay="1">
+            <span class="p-num">02</span>
+            <span class="p-glyph">/MODEL</span>
+            <h3 class="p-title" data-i18n="pr2.t">Model-neutral</h3>
+            <p class="p-desc" data-i18n="pr2.d">Ollama, LM Studio, and cloud APIs share one call layer. Switch anytime without rewriting your workflow.</p>
+          </div>
+          <div class="principle reveal" data-delay="2">
+            <span class="p-num">03</span>
+            <span class="p-glyph">/OPEN</span>
+            <h3 class="p-title" data-i18n="pr3.t">Open core</h3>
+            <p class="p-desc" data-i18n="pr3.d">Every product line has an auditable open base. Licenses live in the repo, not hidden in a contract.</p>
+          </div>
+          <div class="principle reveal" data-delay="3">
+            <span class="p-num">04</span>
+            <span class="p-glyph">/0 B</span>
+            <h3 class="p-title" data-i18n="pr4.t">Zero telemetry</h3>
+            <p class="p-desc" data-i18n="pr4.d">No behavior tracking, no account lock-in, no turning your usage into an asset for sale.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="home.roadmap.kicker">ROADMAP</span>
+            <h2 class="section-title" data-i18n-html="home.roadmap.title">The next three experiments.</h2>
+          </div>
+          <div>
+            <p class="lead" data-i18n="home.roadmap.lead">No release theater. Each promise ships when it's verifiable. Status maps to real repo progress.</p>
+          </div>
+        </div>
+
+        <div class="roadmap">
+          <article class="road-item reveal">
+            <div class="road-status road-status--live"><i></i>SHIPPED</div>
+            <h3 class="road-title">Island 1.4.0</h3>
+            <p class="road-desc" data-i18n="r1.d">4-language UI, Doubao voice, full cross-platform media layer and lyrics sync.</p>
+            <div class="road-ver">v1.4.0 / WINDOWS ? LINUX ? MACOS</div>
+          </article>
+          <article class="road-item reveal" data-delay="1">
+            <div class="road-status road-status--wip"><i></i>IN PROGRESS</div>
+            <h3 class="road-title" data-i18n="r2.t">CitrusTerm collaboration</h3>
+            <p class="road-desc" data-i18n="r2.d">Real-time co-editing and an MCP plugin hub, while keeping sync local-first.</p>
+            <div class="road-ver">ROADMAP / COLLAB + MCP HUB</div>
+          </article>
+          <article class="road-item reveal" data-delay="2">
+            <div class="road-status"><i></i>EXPLORING</div>
+            <h3 class="road-title" data-i18n="r3.t">Next IDE host</h3>
+            <p class="road-desc" data-i18n="r3.d">A lighter editor shape: Rust core experiments and a Tauri host.</p>
+            <div class="road-ver">EARLY DEV / TAURI + RUST</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section cta-band">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="eyebrow">GET STARTED</span>
+          <h2 class="section-title" style="max-width:760px" data-i18n-html="home.cta.title">Run your next AI experiment,<br>on your own machine.</h2>
+          <p class="lead" data-i18n="home.cta.lead">Download a release, read the source, or talk to us about licensing and OEM. No signup. No telemetry.</p>
+          <div class="cta-actions">
+            <a class="btn btn--primary" href="products.html#get"><span data-i18n="nav.get">Get the apps</span></a>
+            <a class="btn btn--ghost" href="contact.html"><span data-i18n="home.cta.contact">Contact the lab</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/mark.svg" alt="" width="38" height="38">
+            <span class="brand-name"><b>CitrusTerm</b><span data-en="EN / ??" data-zh="?? / EN">EN / ??</span>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.products">Products</h3>
+          <a href="products.html#citrusterm">CitrusTerm</a>
+          <a href="products.html#island">CitrusTerm Island</a>
+          <a href="products.html#ide">CitrusTerm IDE</a>
+          <span>? <span data-year>2026</span> CITRUSTERM LAB ? <span data-en="All rights reserved" data-zh="??????">All rights reserved</span></span>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.lab">Laboratory</h3>
+          <a href="lab.html" data-en="Architecture" data-zh="????">Architecture</a>
+          <a href="lab.html#stack" data-en="Stack" data-zh="???">Stack</a>
+          <a href="lab.html#opensource" data-en="Open source &amp; licenses" data-zh="?????">Open source &amp; licenses</a>
+          <a href="lab.html#faq" data-en="FAQ" data-zh="????">FAQ</a>
+        </div>
+
+        <div class="footer-col footer-col--last">
+          <h3 data-i18n="footer.connect">Connect</h3>
+          <a href="contact.html" data-en="Contact &amp; partnerships" data-zh="?????">Contact &amp; partnerships</a>
+          <a href="mailto:278690600@qq.com">278690600@qq.com</a>
+          <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GitHub ↗</a>
+          <span data-en="EN / ??" data-zh="?? / EN">EN / ??</span>
+        </div>
+      </div>
+
+      <div class="footer-word" aria-hidden="true">CITRUSTERM</div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> CITRUSTERM LAB ? <span data-en="All rights reserved" data-zh="??????">All rights reserved</span></span>
+        <div class="footer-legal">
+          <span>AGPL-3.0</span>
+          <span>Apache-2.0</span>
+          <span>MIT</span>
+          <a href="contact.html" data-en="Commercial license" data-zh="????">Commercial license</a>
+        </div>
+        <span data-en="DESIGNED FOR THE MACHINE YOU OWN" data-zh="??????????">DESIGNED FOR THE MACHINE YOU OWN</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

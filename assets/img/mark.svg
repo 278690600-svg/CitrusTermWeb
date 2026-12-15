@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="CitrusTerm">
+  <rect x="2.25" y="2.25" width="43.5" height="43.5" rx="12.5" fill="none" stroke="#FF7A1A" stroke-width="2.2"/>
+  <path d="M17.6 29.2 26.2 16.8" stroke="#FF7A1A" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M24.8 29.2 33.4 16.8" stroke="#C2410C" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="34.4" cy="13.4" r="2.1" fill="#FF7A1A"/>
+  <path d="M15.6 35.2h16.8" stroke="#FF7A1A" stroke-width="4.2" stroke-linecap="round"/>
+</svg>

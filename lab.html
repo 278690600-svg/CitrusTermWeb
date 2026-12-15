@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab — CitrusTerm Lab</title>
+  <meta name="description" content="CitrusTerm Lab 的研究方向、四层系统架构、技术栈、工程原则、开源许可与路线图。了解一套本地优先 AI 工具栈如何被构建。">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="lab">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="topbar" role="region" aria-label="站点公告">
+    <div class="container topbar-inner">
+      <div class="topbar-note">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>实验室笔记 · Build Log</strong>
+        <span>架构 / 许可 / 路线图全部公开</span>
+        <a href="#architecture">阅读架构 →</a>
+      </div>
+      <div class="topbar-actions">
+        <span>LOCAL-FIRST · OPEN CORE</span>
+        <button class="topbar-close" type="button" aria-label="关闭公告栏">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="CitrusTerm Lab home">
+        <img src="assets/img/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name"><b>CitrusTerm</b><span>LOCAL-FIRST AI LAB</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation" data-en-aria="Primary navigation" data-zh-aria="???">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="products.html" data-nav="products" data-i18n="nav.products">Products</a>
+        <a href="lab.html" data-nav="lab" data-i18n="nav.lab">Lab</a>
+        <a href="contact.html" data-nav="contact" data-i18n="nav.contact">About &amp; Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language" aria-pressed="false">
+          <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="zh">??</span>
+        </button>
+        <a class="icon-btn" href="https://github.com/278690600-svg" target="_blank" rel="noopener" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        </a>
+        <a class="btn btn--primary btn--sm" href="products.html#get">
+          <span data-i18n="nav.get">Get the apps</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-en-aria="Open menu" data-zh-aria="????">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-panel" id="mobileMenu" inert>
+    <nav aria-label="移动导航">
+      <a href="index.html" data-nav="home"><small>01</small><span data-i18n="nav.home">Home</span></a>
+      <a href="products.html" data-nav="products"><small>02</small><span data-i18n="nav.products">Products</span></a>
+      <a href="lab.html" data-nav="lab"><small>03</small><span data-i18n="nav.lab">Lab</span></a>
+      <a href="contact.html" data-nav="contact"><small>04</small><span data-i18n="nav.contact">About &amp; Contact</span></a>
+    </nav>
+    <div class="mobile-panel-foot" role="region" aria-label="导航页脚">
+      <span>LOCAL-FIRST · ZERO TELEMETRY</span>
+      <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="glow glow--orange"></div>
+        <div class="glow glow--violet"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <div>
+          <div class="breadcrumb">
+            <span>LAB</span><span class="sep">/</span><span>THE LAB</span><span class="sep">/</span><span>BUILD LOG</span>
+          </div>
+          <h1>小团队，<span class="accent">长周期</span>，<br>做留在本地的软件。</h1>
+          <p class="lead">
+            CitrusTerm Lab 是一个独立的工具实验室。我们不训练基础模型，而是研究如何把已有的模型装进用户的机器、桌面与工作流——同时不牺牲隐私、性能与可审计性。
+          </p>
+          <div class="page-meta">
+            <span class="chip">INDEPENDENT LAB</span>
+            <span class="chip">3 PRODUCT LINES</span>
+            <span class="chip">0 TELEMETRY</span>
+            <span class="chip">OPEN CORE</span>
+          </div>
+        </div>
+        <div class="page-hero-side">
+          <dl class="pd-specs">
+            <div class="spec"><dt>研究领域</dt><dd>本地 AI 工具与桌面计算</dd></div>
+            <div class="spec"><dt>产品线</dt><dd>Workspace · Island · IDE</dd></div>
+            <div class="spec"><dt>运行平台</dt><dd>Web · Windows · Linux · macOS</dd></div>
+            <div class="spec"><dt>模型策略</dt><dd>本地优先 · 云端可选</dd></div>
+            <div class="spec"><dt>开源许可</dt><dd>AGPL-3.0 · Apache-2.0 · MIT</dd></div>
+            <div class="spec"><dt>数据采集</dt><dd>无遥测 · 无账号绑定</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="实验室页导航">
+      <div class="container subnav-inner">
+        <a href="#research" data-spy-link="research">01 / 研究方向</a>
+        <a href="#architecture" data-spy-link="architecture">02 / 系统架构</a>
+        <a href="#stack" data-spy-link="stack">03 / 技术栈</a>
+        <a href="#opensource" data-spy-link="opensource">04 / 开源许可</a>
+        <a href="#faq" data-spy-link="faq">05 / FAQ</a>
+        <a class="subnav-cta" href="contact.html">联系实验室 →</a>
+      </div>
+    </nav>
+
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="statement reveal">
+          <h2>我们关心的问题很具体：<br><b>当模型不再稀缺，<br>软件应该长成什么样？</b></h2>
+          <p>三条产品线对应三个研究切口。它们共享同一条技术信念——智能是一种可以被本地调用的能力，而不是必须租用的服务。</p>
+        </div>
+
+        <div class="thesis reveal" style="margin-top:48px">
+          <article class="thesis-item">
+            <div class="thesis-num">R / 01</div>
+            <h3>本地推理编排</h3>
+            <p>研究模型路由、任务队列与上下文管理，让 7B–32B 规模的模型在普通工作站上完成真实工作，而不是演示。</p>
+            <span class="t-tag">ORCHESTRATION · MCP · LOCAL INFERENCE</span>
+          </article>
+          <article class="thesis-item">
+            <div class="thesis-num">R / 02</div>
+            <h3>桌面环境融合</h3>
+            <p>研究信息密度与注意力的边界：让状态、媒体与待办住进屏幕边缘，在需要时出现，在不需要时彻底让位。</p>
+            <span class="t-tag">AMBIENT UI · NATIVE BRIDGES · ELECTRON</span>
+          </article>
+          <article class="thesis-item">
+            <div class="thesis-num">R / 03</div>
+            <h3>AI 原生开发内核</h3>
+            <p>研究索引、检索与代码理解如何留在本地进程内，只把必要的上下文交给模型，保持编辑器可用、可解释。</p>
+            <span class="t-tag">RUST KERNEL · VS CODE OSS · TAURI</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto">
+      <div class="container manifesto-inner reveal">
+        <span class="manifesto-mark" aria-hidden="true">“</span>
+        <div>
+          <blockquote>
+            我们不训练模型。<br>我们研究<b>模型应该住在哪里</b>。
+          </blockquote>
+          <div class="manifesto-attr">— CITRUSTERM LAB / RESEARCH THESIS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">ARCHITECTURE / 系统架构</span>
+            <h2 class="section-title">四层，一条边界。<br><em>重活留在本地。</em></h2>
+          </div>
+          <div>
+            <p class="lead">
+              UI 只负责表达，内核只负责计算，编排层决定调用哪个模型、哪个工具。每一层都能被替换，而不影响其他层。
+            </p>
+            <div class="arch-note" style="border-top:0;padding-top:0;margin-top:16px">
+              <div>BOUNDARY <span>→</span> JSON-RPC / MCP</div>
+              <div>FAILURE MODE <span>→</span> DEGRADE, NOT DEPEND</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack reveal">
+          <div class="stack-layer">
+            <div class="stack-layer-l">
+              <span class="stack-code">L04 / EXPERIENCE</span>
+              <h3>体验层</h3>
+              <p>三种进入方式，共享设计语言</p>
+            </div>
+            <div class="stack-right">
+              <div class="layer-chips">
+                <span class="chip">CitrusTerm Workspace</span>
+                <span class="chip">CitrusTerm Island</span>
+                <span class="chip">CitrusTerm IDE</span>
+              </div>
+              <p class="stack-detail">Web / PWA、Electron 桌面组件与 VS Code OSS 工作台。各自独立打包，视觉与交互语言保持一致。</p>
+            </div>
+          </div>
+          <div class="stack-arrow" aria-hidden="true">↓</div>
+          <div class="stack-layer">
+            <div class="stack-layer-l">
+              <span class="stack-code">L03 / ORCHESTRATION</span>
+              <h3>编排层</h3>
+              <p>决定“由谁来做”</p>
+            </div>
+            <div class="stack-right">
+              <div class="layer-chips">
+                <span class="chip">MCP Client</span>
+                <span class="chip">Model Router</span>
+                <span class="chip">Task Queue</span>
+                <span class="chip">Context Builder</span>
+                <span class="chip">Streaming</span>
+              </div>
+              <p class="stack-detail">会话级模型选择、工具调用声明、上下文裁剪与任务排队。外部能力必须显式注册，不允许隐式联网。</p>
+            </div>
+          </div>
+          <div class="stack-arrow" aria-hidden="true">↓</div>
+          <div class="stack-layer">
+            <div class="stack-layer-l">
+              <span class="stack-code">L02 / LOCAL COMPUTE</span>
+              <h3>本地计算层</h3>
+              <p>数据与重计算不离开进程</p>
+            </div>
+            <div class="stack-right">
+              <div class="layer-chips">
+                <span class="chip">SQLite / Prisma</span>
+                <span class="chip">Rust Kernel</span>
+                <span class="chip">HyperFormula</span>
+                <span class="chip">Tesseract.js</span>
+                <span class="chip">pptxgenjs</span>
+                <span class="chip">Recursive Watcher</span>
+              </div>
+              <p class="stack-detail">文档、表格、向量索引、OCR、快照与文件监听都在本机完成。没有远端队列，也没有“等待服务器响应”的编辑动作。</p>
+            </div>
+          </div>
+          <div class="stack-arrow" aria-hidden="true">↓</div>
+          <div class="stack-layer">
+            <div class="stack-layer-l">
+              <span class="stack-code">L01 / MODELS</span>
+              <h3>模型层</h3>
+              <p>本地优先，云端可选</p>
+            </div>
+            <div class="stack-right">
+              <div class="layer-chips">
+                <span class="chip">Ollama</span>
+                <span class="chip">LM Studio</span>
+                <span class="chip">DeepSeek</span>
+                <span class="chip">OpenAI-compatible</span>
+                <span class="chip">Claude</span>
+                <span class="chip">Gemini</span>
+              </div>
+              <p class="stack-detail">统一的模型接口。没有 GPU 时可以连接本地 CPU 推理或自带的云端密钥；是否出网，始终是用户的选择。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-panel reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M9 12h6"/></svg>
+          <p><b>设计约束：</b>无遥测端点 · 无强制账号 · 数据目录可迁移 · 离线可用（显式调用云端模型时除外）· 每个产品都能在没有其他两款的情况下独立工作。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section section--bordered" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">STACK / 技术栈</span>
+            <h2 class="section-title">选择无聊的技术，<br>把复杂度留给问题本身。</h2>
+          </div>
+          <p class="lead">优先使用成熟、可替换、社区可审计的组件。每一项技术都必须回答：它把数据放在哪里？</p>
+        </div>
+
+        <div class="tech-grid reveal">
+          <div class="tech-group">
+            <h3>Frontend</h3>
+            <div class="tags">
+              <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Desktop</h3>
+            <div class="tags">
+              <span class="chip">Electron</span><span class="chip">Tauri</span><span class="chip">Vanilla JS</span><span class="chip">NSIS / AppImage / DMG</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Local AI</h3>
+            <div class="tags">
+              <span class="chip">Ollama</span><span class="chip">LM Studio</span><span class="chip">MCP</span><span class="chip">Streaming</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Data</h3>
+            <div class="tags">
+              <span class="chip">SQLite</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">MySQL / MongoDB</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Office Engines</h3>
+            <div class="tags">
+              <span class="chip">TipTap</span><span class="chip">AG-Grid</span><span class="chip">HyperFormula</span><span class="chip">pptxgenjs</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Client Compute</h3>
+            <div class="tags">
+              <span class="chip">Tesseract.js</span><span class="chip">Recharts</span><span class="chip">KaTeX</span><span class="chip">PDF</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Native</h3>
+            <div class="tags">
+              <span class="chip">Rust</span><span class="chip">JSON-RPC</span><span class="chip">File Watcher</span><span class="chip">Snapshots</span>
+            </div>
+          </div>
+          <div class="tech-group">
+            <h3>Delivery</h3>
+            <div class="tags">
+              <span class="chip">Docker</span><span class="chip">PWA</span><span class="chip">GitHub Actions</span><span class="chip">SHA-256</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">ENGINEERING / 工程原则</span>
+            <h2 class="section-title">五条约束，<br>写在功能之前。</h2>
+          </div>
+          <p class="lead">原则不是装饰。它们会直接否决不满足条件的特性，也会决定一个版本何时可以发布。</p>
+        </div>
+
+        <div class="principle-rows reveal">
+          <div class="prow">
+            <span class="prow-num">01</span>
+            <h3>默认本地</h3>
+            <p>每做一个功能，先问“这份数据能不能不离开这台机器？”只有必须联网时，才设计网络路径，并把它做成可见、可关闭的选项。</p>
+          </div>
+          <div class="prow">
+            <span class="prow-num">02</span>
+            <h3>可降级的智能</h3>
+            <p>AI 是增强层，不是单点故障。模型不可用时，文档、表格、笔记与本地检索仍然工作；IDE 外壳在缺少助手时照常启动。</p>
+          </div>
+          <div class="prow">
+            <span class="prow-num">03</span>
+            <h3>一条窄边界</h3>
+            <p>UI 与内核之间只保留 JSON-RPC / MCP 这一条边界。边界越窄，越容易审计、替换与在三种宿主之间复用。</p>
+          </div>
+          <div class="prow">
+            <span class="prow-num">04</span>
+            <h3>许可写清楚</h3>
+            <p>哪部分开源、哪部分商业、商业授权覆盖什么，必须写在仓库与网站上，而不是等用户来问。AGPL 与 MIT 的边界同样明确。</p>
+          </div>
+          <div class="prow">
+            <span class="prow-num">05</span>
+            <h3>可验证的完成</h3>
+            <p>用平台矩阵、校验和、构建脚本与测试结果说明状态。“即将推出”不是状态，“Early development”才是。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN SOURCE -->
+    <section class="section section--bordered" id="opensource">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">LICENSING / 开源与许可</span>
+            <h2 class="section-title">开放可以开放的部分，<br><em>明确不能开放的部分。</em></h2>
+          </div>
+          <p class="lead">三条产品线采用三种许可策略。开源版本始终可用；商业授权解决闭源分发、OEM 与合规需求。</p>
+        </div>
+
+        <div class="license-grid">
+          <article class="license-card reveal">
+            <span class="license-id">AGPL-3.0</span>
+            <h3>CitrusTerm</h3>
+            <p>个人、非商业与开源衍生使用免费。若以闭源方式分发、进行 OEM 品牌定制，或希望豁免 AGPL 传染性义务，需要商业授权。</p>
+            <div class="license-foot">COPYLEFT · COMMERCIAL OPTION AVAILABLE</div>
+          </article>
+          <article class="license-card reveal" data-delay="1">
+            <span class="license-id">Apache-2.0</span>
+            <h3>CitrusTerm Island</h3>
+            <p>宽松许可，允许修改、再分发与商业使用，需保留版权与 NOTICE 声明。桌面组件的实现全部可审计。</p>
+            <div class="license-foot">PERMISSIVE · PATENT GRANT</div>
+          </article>
+          <article class="license-card reveal" data-delay="2">
+            <span class="license-id">MIT</span>
+            <h3>CitrusTerm IDE Shell</h3>
+            <p>仓库中的原创外壳代码使用 MIT。VS Code OSS 等第三方组件遵循各自许可；CitrusTerm Assistant 为闭源组件，不随仓库分发。</p>
+            <div class="license-foot">SHELL OPEN · ASSISTANT PROPRIETARY</div>
+          </article>
+        </div>
+
+        <div class="note-panel reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg>
+          <p><b>Open Core 的边界：</b>运行产品所需的核心能力保持开源；可选的商业助手、品牌定制与闭源集成单独授权。我们不会先开源、再通过更新收回核心能力。</p>
+        </div>
+
+        <div class="reveal" style="margin-top:24px">
+          <a class="link-arrow" href="contact.html">
+            咨询商业授权与 OEM
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">BUILD LOG / 进展</span>
+            <h2 class="section-title">从一颗胶囊，<br>到一套本地栈。</h2>
+          </div>
+          <p class="lead">以仓库中的实际状态为准，而不是营销日历。已发布、开发中与探索中的内容分开标注。</p>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="tl-item">
+            <div class="tl-when">NOW / SHIPPED</div>
+            <div class="tl-body">
+              <h3>CitrusTerm Island v1.4.0</h3>
+              <p>四语言界面、跨平台媒体层、歌词同步、九页面板、全屏自动隐藏与豆包语音实验支持。安装包覆盖 Windows、Linux 与 macOS。</p>
+              <div class="tags"><span class="chip">APACHE-2.0</span><span class="chip">UNSIGNED BUILD</span><span class="chip">SHA-256</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">NOW / AVAILABLE</div>
+            <div class="tl-body">
+              <h3>CitrusTerm 工作空间</h3>
+              <p>文档、表格、演示、转换中心、OCR 与数据库分析已经连成闭环；支持 MCP 与 PWA 安装，可在单容器内启动。</p>
+              <div class="tags"><span class="chip">AGPL-3.0</span><span class="chip">DOCKER</span><span class="chip">MCP</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">EARLY / DEV</div>
+            <div class="tl-body">
+              <h3>CitrusTerm IDE</h3>
+              <p>VS Code OSS 开源外壳可运行；Rust 内核负责索引、搜索、快照与监听；Tauri 薄壳原型用于验证下一代宿主。布局与 API 仍可能变化。</p>
+              <div class="tags"><span class="chip">MIT SHELL</span><span class="chip">PROPRIETARY ASSISTANT</span><span class="chip">WINDOWS FIRST</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">NEXT / EXPLORING</div>
+            <div class="tl-body">
+              <h3>协作与插件生态</h3>
+              <p>实时协作编辑、MCP 插件社区与移动端布局优化。任何同步能力都将建立在本地数据的主权之上，而不是反过来。</p>
+              <div class="tags"><span class="chip">ROADMAP</span><span class="chip">LOCAL-FIRST SYNC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--bordered section--tight" id="faq">
+      <div class="container" style="max-width:980px">
+        <div class="section-head reveal" style="grid-template-columns:1fr">
+          <div>
+            <span class="eyebrow">FAQ / 常见问题</span>
+            <h2 class="section-title">关于本地、模型与授权。</h2>
+          </div>
+        </div>
+
+        <div class="faq reveal">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">
+              你们会把我的数据上传到云端吗？
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-1">
+              <div class="faq-a-inner">
+                默认不会。CitrusTerm 的文档、表格、索引与聊天记录写入本地 SQLite；Island 的设置、笔记与待办只留在本机用户目录。只有当你主动配置云端模型或外部 MCP 服务时，相关上下文才会发送到你指定的服务商。站点与产品都没有遥测端点。
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">
+              没有独立显卡，可以使用吗？
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-2">
+              <div class="faq-a-inner">
+                可以。Island 与 IDE 外壳不依赖 GPU；CitrusTerm 的文档、表格、转换与 OCR 都在 CPU 上运行。需要大模型时，可以连接局域网内的 Ollama 主机，或使用云端 API。本地小模型在纯 CPU 上会变慢，但流程完整可用。
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">
+              三款产品必须一起安装吗？
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-3">
+              <div class="faq-a-inner">
+                不需要。它们各自独立：Island 是桌面组件，CitrusTerm 是 Web / PWA 工作台，IDE 是开发工具。它们共享设计哲学与技术选型，但没有运行时依赖。你可以只使用其中任意一款。
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">
+              支持哪些模型与服务商？
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-4">
+              <div class="faq-a-inner">
+                CitrusTerm 支持 Ollama 与 LM Studio 的本地端点，以及 OpenAI 兼容接口、DeepSeek、Claude、Gemini 等云端服务。所有模型通过同一调用层接入，切换模型不需要重写工作流。IDE 的助手为可选组件，使用自己的密钥与端点。
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">
+              AGPL 和商业授权有什么区别？
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-5">
+              <div class="faq-a-inner">
+                AGPL-3.0 允许个人、非商业与开源衍生使用；如果你修改后通过网络提供服务，也需要开放相应源代码。商业授权面向闭源分发、OEM 品牌定制与希望豁免 AGPL 义务的组织。具体范围与费用请通过<a href="contact.html">联系页面</a>说明场景。
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">
+              这些项目现在可以用于生产吗？
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-6">
+              <div class="faq-a-inner">
+                Island 已有稳定的 v1.4.0 发布，CitrusTerm 的核心办公链路可用并在持续迭代。CitrusTerm IDE 仍处于早期开发阶段，布局、API 与构建脚本可能变化，不建议作为唯一生产环境依赖。请以各仓库 README 与 Release 说明为准。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="cta-inner">
+            <div>
+              <span class="eyebrow">COLLABORATE</span>
+              <h2>和我们一起，<br>把智能留在本地。</h2>
+              <p>无论你是想集成、授权、共建 MCP 生态，还是只想告诉我们一个真实的使用场景，都欢迎来信。</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="contact.html">
+                联系实验室
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/278690600-svg" target="_blank" rel="noopener">查看 GitHub ↗</a>
+              <span class="mono">OPEN ISSUES · OPEN DISCUSSIONS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/mark.svg" alt="" width="38" height="38">
+            <span class="brand-name"><b>CitrusTerm</b><span>LOCAL-FIRST AI LAB</span></span>
+          </a>
+          <p>一个构建本地优先 AI 工具的独立实验室。让模型、数据与创造力，都留在使用者手中。</p>
+          <span class="status"><i></i>LAB STATUS · BUILDING</span>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.products">Products</h3>
+          <a href="products.html#citrusterm">CitrusTerm 办公空间</a>
+          <a href="products.html#island">CitrusTerm Island</a>
+          <a href="products.html#ide">CitrusTerm IDE</a>
+          <a href="products.html#get">下载与获取</a>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.lab">Laboratory</h3>
+          <a href="lab.html#architecture">技术架构</a>
+          <a href="lab.html#stack">技术栈</a>
+          <a href="lab.html#opensource">开源与许可</a>
+          <a href="lab.html#faq"><span data-en="FAQ" data-zh="常见问题">FAQ</span></a>
+        </div>
+        <div class="footer-col footer-col--last">
+          <h3 data-i18n="footer.connect">Connect</h3>
+          <a href="contact.html">联系与合作</a>
+          <a href="mailto:278690600@qq.com">278690600@qq.com</a>
+          <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GitHub ↗</a>
+          <span>简体中文</span>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">CITRUSTERM</div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> CITRUSTERM LAB · 保留所有权利</span>
+        <div class="footer-legal"><span>AGPL-3.0</span><span>Apache-2.0</span><span>MIT</span><a href="contact.html">商业授权</a></div>
+        <span data-en="DESIGNED FOR THE MACHINE YOU OWN" data-zh="??????????">DESIGNED FOR THE MACHINE YOU OWN</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

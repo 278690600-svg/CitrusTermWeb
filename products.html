@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products — CitrusTerm Lab</title>
+  <meta name="description" content="CitrusTerm products: a local-first AI workspace, a cross-platform desktop island, and an AI-native editor core. Features, specs, and downloads.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="products">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="topbar" role="region" aria-label="站点公告">
+    <div class="container topbar-inner">
+      <div class="topbar-note">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>三款产品均提供开源版本</strong>
+        <span>AGPL-3.0 · Apache-2.0 · MIT</span>
+        <a href="#get">获取产品 →</a>
+      </div>
+      <div class="topbar-actions">
+        <span>LOCAL-FIRST · ZERO TELEMETRY</span>
+        <button class="topbar-close" type="button" aria-label="关闭公告栏">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="CitrusTerm Lab home">
+        <img src="assets/img/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name"><b>CitrusTerm</b><span>LOCAL-FIRST AI LAB</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation" data-en-aria="Primary navigation" data-zh-aria="???">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="products.html" data-nav="products" data-i18n="nav.products">Products</a>
+        <a href="lab.html" data-nav="lab" data-i18n="nav.lab">Lab</a>
+        <a href="contact.html" data-nav="contact" data-i18n="nav.contact">About &amp; Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language" aria-pressed="false">
+          <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="zh">??</span>
+        </button>
+        <a class="icon-btn" href="https://github.com/278690600-svg" target="_blank" rel="noopener" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        </a>
+        <a class="btn btn--primary btn--sm" href="#get">
+          <span data-i18n="nav.get">Get the apps</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-en-aria="Open menu" data-zh-aria="????">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-panel" id="mobileMenu" inert>
+    <nav aria-label="移动导航">
+      <a href="index.html" data-nav="home"><small>01</small><span data-i18n="nav.home">Home</span></a>
+      <a href="products.html" data-nav="products"><small>02</small><span data-i18n="nav.products">Products</span></a>
+      <a href="lab.html" data-nav="lab"><small>03</small><span data-i18n="nav.lab">Lab</span></a>
+      <a href="contact.html" data-nav="contact"><small>04</small><span data-i18n="nav.contact">About &amp; Contact</span></a>
+    </nav>
+    <div class="mobile-panel-foot" role="region" aria-label="导航页脚">
+      <span>LOCAL-FIRST · ZERO TELEMETRY</span>
+      <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="glow glow--orange"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <div>
+          <div class="breadcrumb">
+            <span>LAB</span><span class="sep">/</span><span>PRODUCTS</span><span class="sep">/</span><span>2026</span>
+          </div>
+          <h1><span data-i18n-html="products.h1">Choose your way into<br><span class="accent">local AI</span>.</span></h1>
+          <p class="lead">
+            <span data-i18n="products.lead">From workspace to desktop layer to editor core — use each product on its own, or share the same models and local data. No bundled accounts. No forced subscriptions.</span>
+          </p>
+          <div class="page-meta">
+            <span class="chip">03 PRODUCTS</span>
+            <span class="chip">0 TELEMETRY</span>
+            <span class="chip">OPEN CORE</span>
+            <span class="chip">WINDOWS / LINUX / MACOS</span>
+          </div>
+        </div>
+        <div class="page-hero-side">
+          <div class="index-list">
+            <a href="#citrusterm">
+              <span class="n">01</span>
+              <span class="t">CitrusTerm<small>AI 办公空间 / WORKSPACE</small></span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#island">
+              <span class="n">02</span>
+              <span class="t">CitrusTerm Island<small>桌面灵动岛 / DESKTOP LAYER</small></span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#ide">
+              <span class="n">03</span>
+              <span class="t">CitrusTerm IDE<small>编辑器内核 / DEV KERNEL</small></span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="产品页导航">
+      <div class="container subnav-inner">
+        <a href="#citrusterm" data-spy-link="citrusterm">01 / CITRUSTERM</a>
+        <a href="#island" data-spy-link="island">02 / ISLAND</a>
+        <a href="#ide" data-spy-link="ide">03 / IDE</a>
+        <a href="#compare" data-spy-link="compare">规格对比</a>
+        <a href="#get" data-spy-link="get">获取</a>
+        <a class="subnav-cta" href="contact.html">商业授权 →</a>
+      </div>
+    </nav>
+
+    <!-- ================= CITRUSTERM ================= -->
+    <section class="pd" id="citrusterm">
+      <div class="container">
+        <div class="pd-head">
+          <div class="reveal">
+            <div class="pd-label">
+              <span class="num">01</span><span class="rule" aria-hidden="true"></span><span>WORKSPACE / 本地 AI 办公空间</span>
+            </div>
+            <h2 class="pd-title">Citrus<span>Term</span></h2>
+            <p class="pd-tagline">把对话、文档与数据，放进同一个本地工作台。</p>
+            <p class="pd-desc">
+              CitrusTerm 是一个本地优先的 AI 聊天与办公套件。它同时替代 Open WebUI 式的聊天界面与传统办公软件的一部分工作：写文档、算表格、做演示、转格式、识别文字、分析数据库。所有内容默认写入本地 SQLite。
+            </p>
+            <div class="pd-badges">
+              <span class="chip">Next.js 16</span>
+              <span class="chip">React 19</span>
+              <span class="chip">SQLite</span>
+              <span class="chip">MCP</span>
+              <span class="chip">PWA</span>
+              <span class="chip">Docker</span>
+            </div>
+          </div>
+
+          <dl class="pd-specs reveal" data-delay="1">
+            <div class="spec"><dt>定位</dt><dd>AI 办公与知识工作台</dd></div>
+            <div class="spec"><dt>部署</dt><dd>Docker / Node.js 20.9+</dd></div>
+            <div class="spec"><dt>模型</dt><dd>Ollama · LM Studio · 云端 API</dd></div>
+            <div class="spec"><dt>存储</dt><dd>本地 SQLite + 文件系统</dd></div>
+            <div class="spec"><dt><span data-en="License" data-zh="许可">License</span></dt><dd>AGPL-3.0 / 商业授权</dd></div>
+            <div class="spec"><dt>形态</dt><dd>Web · PWA · 单容器</dd></div>
+          </dl>
+        </div>
+
+        <div class="pd-visual reveal">
+          <div class="visual">
+            <div class="visual-frame">
+              <div class="app-window" aria-hidden="true">
+                <div class="aw-bar">
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                  <span class="aw-title">CitrusTerm — 研究纪要.citrus</span>
+                  <span class="aw-badge">LOCAL</span>
+                </div>
+                <div class="aw-body">
+                  <div class="aw-rail"><i class="is-active"></i><i></i><i></i><i></i><i></i></div>
+                  <div class="aw-list">
+                    <div class="aw-list-label">Workspace</div>
+                    <div class="aw-list-item is-active"><span>研究纪要</span><em>DOC</em></div>
+                    <div class="aw-list-item"><span>Q3 预算</span><em>XLS</em></div>
+                    <div class="aw-list-item"><span>路线图</span><em>PPT</em></div>
+                    <div class="aw-list-item"><span>转换中心</span><em>9</em></div>
+                    <div class="aw-list-item"><span>OCR 识别</span><em>12+</em></div>
+                    <div class="aw-list-item"><span>数据连接</span><em>SQL</em></div>
+                    <div class="aw-list-label" style="margin-top:14px">Models</div>
+                    <div class="aw-list-item"><span>qwen2.5:14b</span><em>LOCAL</em></div>
+                    <div class="aw-list-item"><span>deepseek-chat</span><em>API</em></div>
+                  </div>
+                  <div class="aw-main">
+                    <div class="doc-kicker">
+                      <span>DOCUMENT / 03</span>
+                      <span class="save">● SAVED LOCALLY</span>
+                    </div>
+                    <div class="doc-h">第三季度研究纪要</div>
+                    <div class="doc-sub">更新于 2 分钟前 · 1,284 字 · 仅存于本机</div>
+                    <div class="doc-line" style="width:96%"></div>
+                    <div class="doc-line" style="width:88%"></div>
+                    <div class="doc-line doc-line--mid"></div>
+                    <div class="doc-ai">用 AI 续写下一段</div>
+                    <div class="doc-line" style="width:92%"></div>
+                    <div class="doc-line doc-line--short"></div>
+                    <div class="doc-table">
+                      <div class="doc-tr is-head"><span>实验项</span><span>状态</span><span>耗时</span></div>
+                      <div class="doc-tr"><span>本地推理延迟</span><span class="ok">PASS</span><span>42 ms</span></div>
+                      <div class="doc-tr"><span>SQLite 向量检索</span><span class="ok">PASS</span><span>18 ms</span></div>
+                      <div class="doc-tr"><span>PPTX 导出</span><span class="ok">PASS</span><span>1.2 s</span></div>
+                    </div>
+                    <div class="doc-sheets">
+                      <span class="doc-sheet is-active">正文</span>
+                      <span class="doc-sheet">参考文献</span>
+                      <span class="doc-sheet">数据附录</span>
+                    </div>
+                  </div>
+                  <div class="aw-chat">
+                    <div class="chat-head"><span>ASSISTANT</span><span class="local">● LOCAL</span></div>
+                    <div class="msg msg--user">把这段总结成三条结论，保留数据。</div>
+                    <div class="msg msg--ai">
+                      <span class="msg-tag">qwen2.5 · 32 tok/s</span>
+                      已根据本地文档生成摘要：推理延迟、向量检索与导出链路均达到目标。
+                      <span class="bar"></span><span class="bar bar--s"></span>
+                    </div>
+                    <div class="chat-input"><span>继续提问，或拖入文件…</span><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="visual-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="section-head reveal" style="margin-bottom:26px">
+          <div>
+            <span class="eyebrow">CAPABILITIES / 能力</span>
+            <h3 class="section-title" style="font-size:clamp(1.6rem,2.8vw,2.2rem)">不是聊天框加壳，<br>是完整的办公链路。</h3>
+          </div>
+          <p class="lead" style="font-size:13.5px">从输入、生成、编辑到导出，每一步都在本地完成；需要外部能力时，通过 MCP 显式连接。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="fcard reveal">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 3v-3H4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+            <h3>流式对话与任务队列</h3>
+            <p>多轮流式对话、任务排队与中断恢复；本地模型与云端模型在同一个会话里切换。</p>
+            <div class="fmeta">STREAMING · QUEUE · ANY MODEL</div>
+          </article>
+          <article class="fcard reveal" data-delay="1">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>
+            <h3>TipTap 文档编辑器</h3>
+            <p>富文本、Markdown 快捷输入、代码块、KaTeX 公式与任务列表；AI 续写、润色、扩写、翻译。</p>
+            <div class="fmeta">DOCX IMPORT / PDF · MD · DOCX EXPORT</div>
+          </article>
+          <article class="fcard reveal" data-delay="2">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11M15 9v11"/></svg></div>
+            <h3>表格与公式引擎</h3>
+            <p>AG-Grid 负责交互，HyperFormula 负责计算；支持排序、筛选、单元格格式与双向 XLSX / CSV / JSON。</p>
+            <div class="fmeta">41+ FORMULAS · AI INSIGHTS · RECHARTS</div>
+          </article>
+          <article class="fcard reveal">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 21h8M8 12l2.5-2.5L13 12l3-3"/></svg></div>
+            <h3>演示构建器</h3>
+            <p>6 套版式、5 组主题，从大纲直接生成可编辑幻灯片，并导出真正的 .pptx 文件。</p>
+            <div class="fmeta">6 LAYOUTS · 5 THEMES · REAL PPTX</div>
+          </article>
+          <article class="fcard reveal" data-delay="1">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/><path d="M4 16h4M16 8h4"/></svg></div>
+            <h3>转换中心与 OCR</h3>
+            <p>DOCX、XLSX、PPTX、PDF、HTML、MD、TXT、CSV、JSON 九种格式批量互转；Tesseract 端侧 OCR 支持 12+ 语言。</p>
+            <div class="fmeta">9 FORMATS · CLIENT-SIDE OCR</div>
+          </article>
+          <article class="fcard reveal" data-delay="2">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+            <h3>数据库与 MCP</h3>
+            <p>直连 PostgreSQL、MySQL、SQLite、SQL Server、MongoDB；自然语言生成 SQL，并通过 MCP 扩展本地工具。</p>
+            <div class="fmeta">5 DATABASES · TEXT-TO-SQL · MCP</div>
+          </article>
+        </div>
+
+        <div class="note-panel reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p><b>本地优先，但不是离线孤岛。</b>连接模型、数据库或 MCP 服务器时，由你决定哪些数据离开进程。CitrusTerm 不内置任何遥测端点，也不要求账号登录。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ISLAND ================= -->
+    <section class="pd" id="island">
+      <div class="container">
+        <div class="pd-head">
+          <div class="reveal">
+            <div class="pd-label">
+              <span class="num">02</span><span class="rule" aria-hidden="true"></span><span>DESKTOP LAYER / 桌面灵动岛</span>
+            </div>
+            <h2 class="pd-title">CitrusTerm <span>Island</span></h2>
+            <p class="pd-tagline">屏幕顶部的一块安静区域，装下今天的所有上下文。</p>
+            <p class="pd-desc">
+              一个用 Electron 与原生 HTML / CSS / JavaScript 写成的无边框桌面组件。媒体、歌词、系统状态、笔记、待办、剪贴板、应用搜索与专注计时被压缩进一颗胶囊里，鼠标离开后自动让位给下层窗口。
+            </p>
+            <div class="pd-badges">
+              <span class="chip">Electron</span>
+              <span class="chip">Vanilla JS</span>
+              <span class="chip">SMTC / MPRIS</span>
+              <span class="chip">4 LANGUAGES</span>
+              <span class="chip">NO TELEMETRY</span>
+            </div>
+          </div>
+
+          <dl class="pd-specs reveal" data-delay="1">
+            <div class="spec"><dt>当前版本</dt><dd>v1.4.0</dd></div>
+            <div class="spec"><dt><span data-en="Platform" data-zh="平台">Platform</span></dt><dd>Windows 10/11 · Linux · macOS</dd></div>
+            <div class="spec"><dt>运行时</dt><dd>Electron · 无 UI 框架</dd></div>
+            <div class="spec"><dt>数据位置</dt><dd>仅本机用户目录</dd></div>
+            <div class="spec"><dt>媒体接入</dt><dd>SMTC · MPRIS · AppleScript</dd></div>
+            <div class="spec"><dt>许可</dt><dd>Apache-2.0</dd></div>
+          </dl>
+        </div>
+
+        <div class="gallery reveal">
+          <figure class="gallery-stage" data-gallery-stage>
+            <img src="assets/img/island-media.webp" alt="CitrusTerm Island 正在播放界面" width="1000" height="700" loading="lazy">
+            <figcaption class="gallery-cap">
+              <span><b data-gallery-label>正在播放</b> · <span data-gallery-meta>媒体控制、封面取色与系统音量</span></span>
+              <span>1000 × 700 · UI / DARK</span>
+            </figcaption>
+          </figure>
+          <div class="gallery-thumbs" role="group" aria-label="Island 界面预览">
+            <button class="gallery-thumb is-active" type="button" aria-pressed="true" aria-label="正在播放界面"
+              data-gallery-thumb data-src="assets/img/island-media.webp"
+              data-label="正在播放" data-meta="媒体控制、封面取色与系统音量">
+              <img src="assets/img/island-media.webp" alt="" width="1000" height="700" loading="lazy">
+              <span>01 / MEDIA</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="同步歌词界面"
+              data-gallery-thumb data-src="assets/img/island-lyrics.webp"
+              data-label="同步歌词" data-meta="QQ 音乐 / LRCLIB · 逐行高亮">
+              <img src="assets/img/island-lyrics.webp" alt="" width="1000" height="700" loading="lazy">
+              <span>02 / LYRICS</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="系统状态界面"
+              data-gallery-thumb data-src="assets/img/island-system.webp"
+              data-label="系统状态" data-meta="CPU · 内存 · 磁盘 · GPU · 网络 · 电池">
+              <img src="assets/img/island-system.webp" alt="" width="1000" height="700" loading="lazy">
+              <span>03 / SYSTEM</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="笔记界面"
+              data-gallery-thumb data-src="assets/img/island-notes.webp"
+              data-label="笔记" data-meta="自动保存 · Ctrl+S 立即写入">
+              <img src="assets/img/island-notes.webp" alt="" width="1000" height="700" loading="lazy">
+              <span>04 / NOTES</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="专注计时界面"
+              data-gallery-thumb data-src="assets/img/island-focus.webp"
+              data-label="专注" data-meta="25 / 15 / 45 分钟 · 重启后保留">
+              <img src="assets/img/island-focus.webp" alt="" width="1000" height="700" loading="lazy">
+              <span>05 / FOCUS</span>
+            </button>
+            <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="界面全览"
+              data-gallery-thumb data-src="assets/img/island-overview.webp"
+              data-label="界面全览" data-meta="九页面板 · 四种状态 · 一套设计语言">
+              <img src="assets/img/island-overview.webp" alt="" width="838" height="999" loading="lazy">
+              <span>06 / OVERVIEW</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="fcard reveal">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+            <h3>媒体与歌词</h3>
+            <p>读取系统媒体服务中的曲目、歌手、封面与播放状态；歌词自动匹配并逐行高亮，可点击跳转。</p>
+            <div class="fmeta">SMTC · MPRIS · SPOTIFY / MUSIC</div>
+          </article>
+          <article class="fcard reveal" data-delay="1">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-7 4 14 2.5-7h5"/></svg></div>
+            <h3>系统状态</h3>
+            <p>CPU、内存、磁盘、GPU、网络速率、电池、天气与运行时长，在平台不提供指标时优雅降级。</p>
+            <div class="fmeta">7 METRICS · GRACEFUL FALLBACK</div>
+          </article>
+          <article class="fcard reveal" data-delay="2">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v3h3M8 11h8M8 15h8"/></svg></div>
+            <h3>笔记与待办</h3>
+            <p>多篇笔记自动保存，`Ctrl + S` 立即落盘；待办支持完成、清理与剩余计数，数据只在本机。</p>
+            <div class="fmeta">AUTOSAVE · LOCAL ONLY</div>
+          </article>
+          <article class="fcard reveal">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 9h6M9 13h6"/></svg></div>
+            <h3>剪贴板历史</h3>
+            <p>保留最近 30 条文本记录，点击即复制；可单条删除、全部清空，或直接在设置中关闭。</p>
+            <div class="fmeta">LAST 30 · TEXT ONLY</div>
+          </article>
+          <article class="fcard reveal" data-delay="1">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>应用搜索</h3>
+            <p>搜索 Windows 开始菜单、Linux .desktop 条目或 macOS 应用程序，回车直接启动。</p>
+            <div class="fmeta">START MENU · DESKTOP · APPLICATIONS</div>
+          </article>
+          <article class="fcard reveal" data-delay="2">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+            <h3>专注计时</h3>
+            <p>25 / 15 / 45 分钟专注或 5 分钟休息；胶囊内显示剩余时间，结束提醒，重启后状态不丢。</p>
+            <div class="fmeta">POMODORO · PERSISTENT</div>
+          </article>
+        </div>
+
+        <div class="section-head reveal" style="margin-top:52px;margin-bottom:22px">
+          <div>
+            <span class="eyebrow">PLATFORM MATRIX / 平台支持</span>
+            <h3 class="section-title" style="font-size:clamp(1.5rem,2.6vw,2rem)">同一套体验，<br>三种系统实现。</h3>
+          </div>
+          <p class="lead" style="font-size:13px">媒体与系统指标依赖各平台原生接口。下表是 v1.4.0 的实际支持情况，而不是"计划中"。</p>
+        </div>
+
+        <div class="table-wrap reveal" role="region" aria-label="Island 平台支持矩阵" tabindex="0">
+          <table class="data-table" aria-label="CitrusTerm Island 平台支持矩阵">
+            <thead>
+              <tr>
+                <th scope="col">能力</th>
+                <th scope="col">Windows</th>
+                <th scope="col">Linux</th>
+                <th scope="col">macOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>媒体与歌词</td>
+                <td><span class="yes">SMTC</span></td>
+                <td><span class="yes">MPRIS</span> / playerctl</td>
+                <td>Spotify / Music · AppleScript</td>
+              </tr>
+              <tr>
+                <td>封面与音量</td>
+                <td>SMTC</td>
+                <td>pactl / amixer</td>
+                <td>osascript</td>
+              </tr>
+              <tr>
+                <td>电池与网络</td>
+                <td>PowerShell</td>
+                <td>/sys + /proc</td>
+                <td>pmset / netstat</td>
+              </tr>
+              <tr>
+                <td>GPU 使用率</td>
+                <td>PowerShell</td>
+                <td>nvidia-smi / sysfs</td>
+                <td><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <td>全屏自动隐藏</td>
+                <td><span class="yes">✓</span></td>
+                <td>X11 only</td>
+                <td><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <td>应用搜索</td>
+                <td><span class="yes">✓</span></td>
+                <td><span class="yes">✓</span></td>
+                <td><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <td>开机启动</td>
+                <td>Registry</td>
+                <td>XDG autostart</td>
+                <td>Login item</td>
+              </tr>
+              <tr>
+                <td>豆包语音（实验）</td>
+                <td><span class="partial">Beta</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Linux 下媒体集成需要安装 playerctl；Wayland 下全屏检测不可用。所有安装包目前未签名，首次运行可能需要手动确认发布者。</p>
+
+        <div class="note-panel reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p><b>没有账号，没有云端同步，没有遥测。</b>笔记、待办、剪贴板与设置只写入本机用户目录；网络请求仅用于歌词（QQ 音乐、LRCLIB）与天气（wttr.in）。</p>
+        </div>
+
+        <div style="margin-top:26px" class="reveal">
+          <a class="link-arrow" href="https://github.com/278690600-svg/CitrusTerm-Island-/releases/latest" target="_blank" rel="noopener">
+            前往 Releases 下载 v1.4.0
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IDE ================= -->
+    <section class="pd" id="ide">
+      <div class="container">
+        <div class="pd-head">
+          <div class="reveal">
+            <div class="pd-label">
+              <span class="num">03</span><span class="rule" aria-hidden="true"></span><span>DEV KERNEL / 编辑器内核</span>
+            </div>
+            <h2 class="pd-title">CitrusTerm <span>IDE</span></h2>
+            <p class="pd-tagline">保留 VS Code 的肌肉记忆，替换掉它的智能边界。</p>
+            <p class="pd-desc">
+              一个基于 VS Code OSS 工作台的 AI IDE 外壳。Electron 负责兼容宿主，Rust 内核负责索引、搜索、快照与文件监听，Tauri 原型在探索更轻的下一形态。AI 助手是可选组件，而不是进入编辑器的门票。
+            </p>
+            <div class="pd-badges">
+              <span class="chip">VS Code OSS</span>
+              <span class="chip">Electron</span>
+              <span class="chip">Rust</span>
+              <span class="chip">Tauri</span>
+              <span class="chip">JSON-RPC</span>
+              <span class="chip">MIT Shell</span>
+            </div>
+          </div>
+
+          <dl class="pd-specs reveal" data-delay="1">
+            <div class="spec"><dt>状态</dt><dd>Early development</dd></div>
+            <div class="spec"><dt>宿主</dt><dd>Electron + VS Code OSS</dd></div>
+            <div class="spec"><dt>内核</dt><dd>Rust · JSON-RPC</dd></div>
+            <div class="spec"><dt>原型</dt><dd>Tauri thin shell</dd></div>
+            <div class="spec"><dt>许可</dt><dd>MIT（本仓库原创代码）</dd></div>
+            <div class="spec"><dt>平台</dt><dd>Windows 优先 / PowerShell</dd></div>
+          </dl>
+        </div>
+
+        <div class="pd-visual reveal">
+          <div class="visual">
+            <div class="visual-frame">
+              <div class="app-window" aria-hidden="true">
+                <div class="aw-bar">
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                  <span class="aw-title">CitrusTerm IDE — kernel.rs — citrus workspace</span>
+                  <span class="aw-badge">KERNEL OK</span>
+                </div>
+                <div class="ide-body">
+                  <div class="ide-side">
+                    <div class="ide-side-label">Explorer</div>
+                    <div>▾ CITRUSTERM</div>
+                    <div class="depth">▾ native</div>
+                    <div class="depth2 is-active">kernel.rs</div>
+                    <div class="depth2">search.rs</div>
+                    <div class="depth2">snapshot.rs</div>
+                    <div class="depth">▾ src</div>
+                    <div class="depth2">workbench.ts</div>
+                    <div class="depth2">assistant.ts</div>
+                    <div class="depth">branding</div>
+                    <div class="depth">docs</div>
+                  </div>
+                  <div class="ide-editor">
+                    <div class="ide-tabs">
+                      <div class="ide-tab is-active"><i></i>kernel.rs</div>
+                      <div class="ide-tab">search.rs</div>
+                      <div class="ide-tab">workbench.ts</div>
+                    </div>
+                    <div class="ide-code">
+<pre><span class="gutter"> 1</span><span class="tok-c">// local index · no network</span>
+<span class="gutter"> 2</span><span class="tok-k">use</span> citrusterm_kernel::{<span class="tok-t">Index</span>, <span class="tok-t">Watcher</span>};
+<span class="gutter"> 3</span>
+<span class="gutter"> 4</span><span class="tok-k">pub fn</span> <span class="tok-f">boot</span>(root: <span class="tok-t">PathBuf</span>) -&gt; <span class="tok-t">Result</span>&lt;<span class="tok-t">Kernel</span>&gt; {
+<span class="gutter"> 5</span>    <span class="tok-k">let</span> mut index = <span class="tok-t">Index</span>::<span class="tok-f">open</span>(root.<span class="tok-f">join</span>(<span class="tok-s">".citrus"</span>))?;
+<span class="gutter"> 6</span>    index.<span class="tok-f">scan</span>(<span class="tok-n">12_480</span>)?;
+<span class="gutter"> 7</span>
+<span class="gutter"> 8</span>    <span class="tok-k">let</span> watcher = <span class="tok-t">Watcher</span>::<span class="tok-f">new</span>(&amp;index);
+<span class="gutter"> 9</span>    watcher.<span class="tok-f">on_change</span>(|path| {
+<span class="gutter">10</span>        index.<span class="tok-f">reindex</span>(path);
+<span class="gutter">11</span>    });
+<span class="gutter">12</span>
+<span class="gutter">13</span>    <span class="tok-t">Ok</span>(<span class="tok-t">Kernel</span> { index, watcher })
+<span class="gutter">14</span>}
+<span class="gutter">15</span>
+<span class="gutter">16</span><span class="tok-c">// assistant: optional · BYO key</span></pre>
+                    </div>
+                    <div class="ide-status">
+                      <span>main*</span><span>Rust 1.83</span><span>JSON-RPC :7420</span>
+                      <span class="right">UTF-8 · LF · 0 errors</span>
+                    </div>
+                  </div>
+                  <div class="ide-ai">
+                    <div class="chat-head"><span>ASSISTANT</span><b>OPTIONAL</b></div>
+                    <div class="msg msg--ai">
+                      <span class="msg-tag">kernel bridge</span>
+                      工作区已映射 12,480 个文件，索引落在本地 .citrus 目录。
+                    </div>
+                    <div class="diff">
+                      <div class="del">- index.scan()?;</div>
+                      <div class="add">+ index.scan(12_480)?;</div>
+                      <div class="add">+ watcher.spawn()?;</div>
+                    </div>
+                    <div class="kernel-pill"><span class="led"></span>citrus-kernel · 4.2 ms</div>
+                    <div class="chat-input"><span>询问这个工作区…</span><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="visual-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="fcard reveal">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>兼容工作台</h3>
+            <p>沿用 VS Code OSS 的编辑器、资源管理器、终端与扩展模型。已有配置与快捷键不需要重建。</p>
+            <div class="fmeta">ELECTRON HOST · EXTENSION MODEL</div>
+          </article>
+          <article class="fcard reveal" data-delay="1">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></div>
+            <h3>Rust 本地内核</h3>
+            <p>工作区索引、文件与文本搜索、快照、递归监听，通过一条窄 JSON-RPC 边界暴露给宿主。</p>
+            <div class="fmeta">citrusterm-kernel · JSON-RPC</div>
+          </article>
+          <article class="fcard reveal" data-delay="2">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+            <h3>Tauri 轻壳原型</h3>
+            <p>直接与 Rust 通信的薄宿主，验证下一代架构：更少的内存占用、更短的启动路径。</p>
+            <div class="fmeta">PROTOTYPE · NEXT HOST</div>
+          </article>
+        </div>
+
+        <div class="note-panel reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+          <p><b>关于专有助手：</b>CitrusTerm Assistant 为闭源组件，不包含在本仓库中。开源外壳可以独立运行，缺少助手时相关命令会自动跳过；授权的完整构建可单独挂载预编译扩展。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section class="section section--bordered" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">SPECIFICATION / 规格对比</span>
+            <h2 class="section-title">三款产品，<br><em>各自负责一层。</em></h2>
+          </div>
+          <p class="lead">它们不是彼此的替代品，而是同一套本地计算栈在不同界面上的展开。</p>
+        </div>
+
+        <div class="table-wrap reveal" role="region" aria-label="产品线规格对比" tabindex="0">
+          <table class="data-table" aria-label="CitrusTerm 三条产品线规格对比">
+            <thead>
+              <tr>
+                <th scope="col">维度</th>
+                <th scope="col">CitrusTerm</th>
+                <th scope="col">CitrusTerm Island</th>
+                <th scope="col">CitrusTerm IDE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>定位</td>
+                <td>AI 办公与知识工作台</td>
+                <td>桌面常驻信息层</td>
+                <td>AI 原生编辑器内核</td>
+              </tr>
+              <tr>
+                <td>运行环境</td>
+                <td>浏览器 / Docker / PWA</td>
+                <td>Windows · Linux · macOS</td>
+                <td>Windows 优先（Electron）</td>
+              </tr>
+              <tr>
+                <td>技术栈</td>
+                <td>Next.js 16 · React 19 · Prisma</td>
+                <td>Electron · 原生 HTML/CSS/JS</td>
+                <td>VS Code OSS · Rust · Tauri</td>
+              </tr>
+              <tr>
+                <td>数据位置</td>
+                <td>本地 SQLite + 文件</td>
+                <td>本机用户目录</td>
+                <td>本地工作区 + <code>.citrus</code> 索引</td>
+              </tr>
+              <tr>
+                <td>模型接入</td>
+                <td>Ollama / LM Studio / 云端 API</td>
+                <td><span class="no">—</span>（不涉及模型）</td>
+                <td>可选助手 · BYO key</td>
+              </tr>
+              <tr>
+                <td>开放许可</td>
+                <td>AGPL-3.0 · 商业授权</td>
+                <td>Apache-2.0</td>
+                <td>MIT（外壳）· 助手闭源</td>
+              </tr>
+              <tr>
+                <td>当前状态</td>
+                <td><span class="yes">可用</span> · 持续迭代</td>
+                <td><span class="yes">v1.4.0</span> · 稳定</td>
+                <td><span class="partial">Early development</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GET ================= -->
+    <section class="section" id="get">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">GET / 获取</span>
+            <h2 class="section-title">从仓库到你的机器，<br><em>只需要一个命令。</em></h2>
+          </div>
+          <p class="lead">所有开源版本都可以直接克隆、构建或下载。商业授权用于闭源分发、OEM 与免除 AGPL 义务。</p>
+        </div>
+
+        <div class="get-grid">
+          <article class="get-card reveal">
+            <div class="gc-top">
+              <img src="assets/img/mark.svg" alt="" width="32" height="32">
+              <span class="gc-ver">AGPL-3.0</span>
+            </div>
+            <h3 class="gc-title">CitrusTerm</h3>
+            <p class="gc-desc">用 Docker Compose 一次启动应用与 Ollama，或使用 Node.js 20.9+ 本地开发。</p>
+            <div class="gc-foot">
+              <span class="mono">WEB · DOCKER · PWA</span>
+              <a class="link-arrow" href="https://github.com/278690600-svg/CitrusTerm" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="get-card reveal" data-delay="1">
+            <div class="gc-top">
+              <img src="assets/img/island-icon.png" alt="" width="32" height="32" style="border-radius:8px">
+              <span class="gc-ver">v1.4.0</span>
+            </div>
+            <h3 class="gc-title">CitrusTerm Island</h3>
+            <p class="gc-desc">Windows 安装包、Linux AppImage / deb、macOS Intel 与 Apple silicon DMG，附 SHA-256 校验。</p>
+            <div class="gc-foot">
+              <span class="mono">APACHE-2.0</span>
+              <a class="link-arrow" href="https://github.com/278690600-svg/CitrusTerm-Island-/releases/latest" target="_blank" rel="noopener">Releases ↗</a>
+            </div>
+          </article>
+
+          <article class="get-card reveal" data-delay="2">
+            <div class="gc-top">
+              <img src="assets/img/logo.png" alt="" width="32" height="32" style="border-radius:8px">
+              <span class="gc-ver">EARLY DEV</span>
+            </div>
+            <h3 class="gc-title">CitrusTerm IDE</h3>
+            <p class="gc-desc">PowerShell-first 的构建脚本。克隆到短路径，运行 dev.ps1 即可启动开源外壳。</p>
+            <div class="gc-foot">
+              <span class="mono">MIT SHELL</span>
+              <a class="link-arrow" href="https://github.com/278690600-svg/CitrusTermIDEA" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="terminal reveal" style="max-width:760px">
+          <div class="terminal-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span>citrus@lab — quickstart</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="p">$</span> git clone https://github.com/278690600-svg/CitrusTerm.git</div>
+            <div><span class="p">$</span> cd CitrusTerm &amp;&amp; docker compose up -d</div>
+            <div class="out">→ CitrusTerm ready at http://localhost:3000</div>
+            <div class="out">→ Ollama sidecar: http://localhost:11434</div>
+            <div class="c"># 无需注册账号。所有文档默认写入本地 SQLite。</div>
+            <div><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></div>
+          </div>
+        </div>
+
+        <div class="note-panel reveal" style="max-width:760px">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <p><b>商业授权与 OEM：</b>如果需要在闭源产品中分发 CitrusTerm、进行品牌定制，或豁免 AGPL-3.0 义务，请通过 <a href="contact.html" style="color:var(--orange-soft);text-decoration:underline;text-underline-offset:3px">联系页面</a> 说明使用场景。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="cta-inner">
+            <div>
+              <span class="eyebrow">NEXT STEP</span>
+              <h2>还不确定哪一款<br>适合你的工作流？</h2>
+              <p>告诉我们你的场景——文档、桌面常驻或编辑器集成，我们会给出具体建议。</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="contact.html">
+                联系我们
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="lab.html">阅读技术架构</a>
+              <span class="mono">REPLY WITHIN 2 WORKDAYS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/mark.svg" alt="" width="38" height="38">
+            <span class="brand-name"><b>CitrusTerm</b><span>LOCAL-FIRST AI LAB</span></span>
+          </a>
+          <p>一个构建本地优先 AI 工具的独立实验室。让模型、数据与创造力，都留在使用者手中。</p>
+          <span class="status"><i></i>LAB STATUS · BUILDING</span>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.products">Products</h3>
+          <a href="#citrusterm">CitrusTerm 办公空间</a>
+          <a href="#island">CitrusTerm Island</a>
+          <a href="#ide">CitrusTerm IDE</a>
+          <a href="#get">下载与获取</a>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.lab">Laboratory</h3>
+          <a href="lab.html">技术架构</a>
+          <a href="lab.html#stack">技术栈</a>
+          <a href="lab.html#opensource">开源与许可</a>
+          <a href="lab.html#faq">常见问题</a>
+        </div>
+        <div class="footer-col footer-col--last">
+          <h3 data-i18n="footer.connect">Connect</h3>
+          <a href="contact.html">联系与合作</a>
+          <a href="mailto:278690600@qq.com">278690600@qq.com</a>
+          <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GitHub ↗</a>
+          <span>简体中文</span>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">CITRUSTERM</div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> CITRUSTERM LAB · 保留所有权利</span>
+        <div class="footer-legal"><span>AGPL-3.0</span><span>Apache-2.0</span><span>MIT</span><a href="contact.html">商业授权</a></div>
+        <span data-en="DESIGNED FOR THE MACHINE YOU OWN" data-zh="??????????">DESIGNED FOR THE MACHINE YOU OWN</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
