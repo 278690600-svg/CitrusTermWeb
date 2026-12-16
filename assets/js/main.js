@@ -13,15 +13,23 @@
   };
 
   /* ---------- i18n (default: en) ---------- */
+  var LANGS = [
+    { code: "en", label: "English", short: "EN" },
+    { code: "zh", label: "中文", short: "中文" },
+    { code: "ja", label: "日本語", short: "日本語" },
+    { code: "es", label: "Español", short: "ES" }
+  ];
+  var LANG_CODES = LANGS.map(function (l) { return l.code; });
+
   var I18N = {
     en: {
       "skip":"Skip to content",
       "nav.home":"Home","nav.products":"Products","nav.lab":"Lab","nav.contact":"About & Contact","nav.get":"Get the apps",
-      "menu.tag":"LOCAL-FIRST ? ZERO TELEMETRY",
-      "topbar.home.title":"CitrusTerm Island v1.4.0 is out","topbar.home.sub":"Windows ? Linux ? macOS","topbar.home.cta":"See what's new ?",
-      "topbar.products.title":"Open-source cores available","topbar.products.sub":"AGPL-3.0 ? Apache-2.0 ? MIT","topbar.products.cta":"Get the apps ?",
-      "topbar.lab.title":"Research & principles, in the open","topbar.lab.sub":"Local-first ? Open core","topbar.lab.cta":"Open-source details ?",
-      "topbar.contact.title":"Licensing & partnerships","topbar.contact.cta":"Send an email ?",
+      "menu.tag":"LOCAL-FIRST · ZERO TELEMETRY",
+      "topbar.home.title":"CitrusTerm Island v1.4.0 is out","topbar.home.sub":"Windows · Linux · macOS","topbar.home.cta":"See what's new →",
+      "topbar.products.title":"Open-source cores available","topbar.products.sub":"AGPL-3.0 · Apache-2.0 · MIT","topbar.products.cta":"Get the apps →",
+      "topbar.lab.title":"Research & principles, in the open","topbar.lab.sub":"Local-first · Open core","topbar.lab.cta":"Read the architecture →",
+      "topbar.contact.title":"Open for licensing inquiries","topbar.contact.sub":"Closed distribution · OEM · Integrations","topbar.contact.cta":"Send an email →",
       "hero.tag":"LOCAL-FIRST AI TOOLING",
       "hero.h1a":"Intelligence,","hero.h1b":"without the cloud",
       "hero.sub":"CitrusTerm Lab builds a local-first AI tool stack: an AI workspace, a desktop island, and an AI-native editor core. <b>You choose the model. Your data stays on your machine.</b>",
@@ -30,77 +38,205 @@
       "stat.1":"PRODUCT LINES","stat.2":"FILE FORMATS","stat.3":"OCR LANGUAGES","stat.4":"DATABASES",
       "home.products.kicker":"PRODUCT MATRIX","home.products.title":"Three products.<br><em>One local stack.</em>","home.products.lead":"Each ships on its own and shares the same local-first idea: swappable models, on-device data, open core.","home.allProducts":"View all products",
       "p1.tag":"A local-first AI workspace","p1.desc":"Chat, documents, sheets, slides, conversion, OCR, and database analysis in one lightweight workspace. Connect Ollama / LM Studio or cloud models. Everything stays in local SQLite by default.","p1.f1":"Rich docs + AI writing","p1.f2":"Spreadsheet formula engine","p1.f3":"Native PPTX export","p1.f4":"9-format batch conversion","p1.f5":"Multilingual OCR","p1.f6":"Text-to-SQL analysis","p1.cta":"See full capabilities",
-      "p2.tag":"A tool layer at the edge of your desktop","p2.desc":"A translucent capsule that stays out of your way. Media controls, system stats, clipboard, notes, and a focus timer ? right where you work. Tauri + Rust, lightweight and cross-platform.","p2.f1":"Now Playing + lyrics","p2.f2":"System monitor","p2.f3":"Clipboard history","p2.f4":"Pomodoro timer","p2.f5":"Notes / files","p2.f6":"4 languages","p2.cta":"Explore Island",
-      "p3.tag":"An editor core built for AI workflows","p3.desc":"An independent distribution on VS Code OSS. Familiar editing, with local models, code understanding, and clear safety boundaries built into the core ? not bolted on as a plugin.","p3.f1":"VS Code OSS base","p3.f2":"Local model chat","p3.f3":"Agent / MCP ready","p3.f4":"Codebase indexing","p3.f5":"Auditable boundaries","p3.f6":"Plugin extensions","p3.cta":"See the roadmap",
+      "p2.tag":"A tool layer at the edge of your desktop","p2.desc":"A translucent capsule that stays out of your way. Media controls, system stats, clipboard, notes, and a focus timer — right where you work. Tauri + Rust, lightweight and cross-platform.","p2.f1":"Now Playing + lyrics","p2.f2":"System monitor","p2.f3":"Clipboard history","p2.f4":"Pomodoro timer","p2.f5":"Notes / files","p2.f6":"4 languages","p2.cta":"Explore Island",
+      "p3.tag":"An editor core built for AI workflows","p3.desc":"An independent distribution on VS Code OSS. Familiar editing, with local models, code understanding, and clear safety boundaries built into the core — not bolted on as a plugin.","p3.f1":"VS Code OSS base","p3.f2":"Local model chat","p3.f3":"Agent / MCP ready","p3.f4":"Codebase indexing","p3.f5":"Auditable boundaries","p3.f6":"Plugin extensions","p3.cta":"See the roadmap",
       "license.commercial":"Commercial license","license.free":"Free & open source","license.open":"Open shell",
       "home.arch.kicker":"ARCHITECTURE","home.arch.title":"Not a chat wrapper.<br><em>A local tool stack.</em>","home.arch.lead":"From model access to file processing, the key work happens on your machine. Cloud is optional, never required.","home.arch.cta":"Enter the lab",
-      "l3.desc":"Workspace / Island / IDE ? three interfaces, one philosophy.","l2.desc":"MCP tools, file pipeline, OCR, formula engine, Text-to-SQL.","l1.desc":"Local and cloud models behind one call boundary.","l0.desc":"SQLite, file system, system APIs. Your data never leaves by default.",
+      "l3.desc":"Workspace / Island / IDE — three interfaces, one philosophy.","l2.desc":"MCP tools, file pipeline, OCR, formula engine, Text-to-SQL.","l1.desc":"Local and cloud models behind one call boundary.","l0.desc":"SQLite, file system, system APIs. Your data never leaves by default.",
       "home.principles.kicker":"PRINCIPLES","home.principles.title":"Draw the line first.<br><em>Then ship features.</em>","home.principles.lead":"We don't ship a cloud account before we ship value. Boundaries on data, models, and openness come first.",
       "pr1.t":"Local-first","pr1.d":"Writes go to local SQLite and the file system by default. Sync is optional, never a prerequisite.","pr2.t":"Model-neutral","pr2.d":"Ollama, LM Studio, and cloud APIs share one call layer. Switch anytime without rewriting your workflow.","pr3.t":"Open core","pr3.d":"Every product line has an auditable open base. Licenses live in the repo, not hidden in a contract.","pr4.t":"Zero telemetry","pr4.d":"No behavior tracking, no account lock-in, no turning your usage into an asset for sale.",
       "home.roadmap.kicker":"ROADMAP","home.roadmap.title":"The next three experiments.","home.roadmap.lead":"No release theater. Each promise ships when it's verifiable. Status maps to real repo progress.",
       "r1.d":"4-language UI, Doubao voice, full cross-platform media layer and lyrics sync.","r2.t":"CitrusTerm collaboration","r2.d":"Real-time co-editing and an MCP plugin hub, while keeping sync local-first.","r3.t":"Next IDE host","r3.d":"A lighter editor shape: Rust core experiments and a Tauri host.",
       "home.cta.title":"Run your next AI experiment,<br>on your own machine.","home.cta.lead":"Download a release, read the source, or talk to us about licensing and OEM. No signup. No telemetry.","home.cta.contact":"Contact the lab",
-      "products.h1":"Choose your way into<br><span class=\"accent\">local AI</span>.","products.lead":"From workspace to desktop layer to editor core ? use each product on its own, or share the same models and local data. No bundled accounts. No forced subscriptions.",
+      "products.h1":"Choose your way into<br><span class=\"accent\">local AI</span>.","products.lead":"From workspace to desktop layer to editor core — use each product on its own, or share the same models and local data. No bundled accounts. No forced subscriptions.",
       "lab.h1":"A small team, long horizons,<br><span class=\"accent\">building software that stays local</span>.",
       "contact.h1":"Bring the idea.<br><span class=\"accent\">We'll build it sharp</span>.",
       "footer.products":"Products","footer.lab":"Laboratory","footer.connect":"Connect","footer.note":"Built for people who want AI power without giving up control.","footer.bottom":"Local-first. Open core. Your data, your machine.",
-      "copy":"Copy","copied":"Copied","copyfail":"Copy failed","form.required":"Please fill in the required fields.","form.sending":"Opening your mail client? If nothing happens, email "
+      "copy":"Copy","copied":"Copied","copyfail":"Copy failed","form.required":"Please fill in the required fields.","form.sending":"Opening your mail client… If nothing happens, email ",
+      "lang.label":"Language"
     },
     zh: {
-      "skip":"\u8df3\u5230\u4e3b\u8981\u5185\u5bb9",
-      "nav.home":"\u9996\u9875","nav.products":"\u4ea7\u54c1","nav.lab":"\u5b9e\u9a8c\u5ba4","nav.contact":"\u5173\u4e8e\u4e0e\u8054\u7cfb","nav.get":"\u83b7\u53d6\u4ea7\u54c1",
-      "menu.tag":"\u672c\u5730\u4f18\u5148 \u00b7 \u96f6\u9065\u6d4b",
-      "topbar.home.title":"CitrusTerm Island v1.4.0 \u5df2\u53d1\u5e03","topbar.home.sub":"Windows \u00b7 Linux \u00b7 macOS","topbar.home.cta":"\u67e5\u770b\u66f4\u65b0 \u2192",
-      "topbar.products.title":"\u4e09\u6b3e\u4ea7\u54c1\u5747\u63d0\u4f9b\u5f00\u6e90\u5185\u6838","topbar.products.sub":"AGPL-3.0 \u00b7 Apache-2.0 \u00b7 MIT","topbar.products.cta":"\u83b7\u53d6\u4ea7\u54c1 \u2192",
-      "topbar.lab.title":"\u7814\u7a76\u4e0e\u539f\u5219\uff0c\u516c\u5f00\u900f\u660e","topbar.lab.sub":"\u672c\u5730\u4f18\u5148 \u00b7 \u5f00\u653e\u5185\u6838","topbar.lab.cta":"\u4e86\u89e3\u8be6\u60c5 \u2192",
-      "topbar.contact.title":"\u5546\u4e1a\u6388\u6743\u4e0e\u5408\u4f5c","topbar.contact.cta":"\u53d1\u9001\u90ae\u4ef6 \u2192",
-      "hero.tag":"\u672c\u5730\u4f18\u5148 AI \u5de5\u5177\u6808",
-      "hero.h1a":"\u667a\u80fd\uff0c","hero.h1b":"\u4e0d\u5fc5\u4e0a\u4e91",
-      "hero.sub":"CitrusTerm Lab \u6784\u5efa\u4e00\u5957\u672c\u5730\u4f18\u5148\u7684 AI \u5de5\u5177\u6808\uff1a\u4e00\u4e2a AI \u529e\u516c\u7a7a\u95f4\u3001\u4e00\u5757\u684c\u9762\u7075\u52a8\u5c9b\u3001\u4e00\u4e2a AI \u539f\u751f\u7f16\u8f91\u5668\u5185\u6838\u3002<b>\u6a21\u578b\u7531\u4f60\u9009\u62e9\uff0c\u6570\u636e\u7559\u5728\u4f60\u7684\u673a\u5668\u4e0a\u3002</b>",
-      "hero.cta1":"\u63a2\u7d22\u4ea7\u54c1","hero.cta2":"\u8fdb\u5165\u5b9e\u9a8c\u5ba4",
-      "hero.m1":"\u5171\u4eab\u4e00\u5957\u672c\u5730\u5185\u6838","hero.m2":"\u9ed8\u8ba4\u4e0d\u7ecf\u8fc7\u670d\u52a1\u5668","hero.m3":"\u672c\u5730\u4e0e\u4e91\u7aef\u6a21\u578b\u81ea\u7531\u5207\u6362",
-      "stat.1":"\u4ea7\u54c1\u7ebf","stat.2":"\u6587\u4ef6\u683c\u5f0f","stat.3":"OCR \u8bed\u8a00","stat.4":"\u6570\u636e\u5e93",
-      "home.products.kicker":"\u4ea7\u54c1\u77e9\u9635","home.products.title":"\u4e09\u6b3e\u4ea7\u54c1\u3002<br><em>\u4e00\u5957\u672c\u5730\u6808\u3002</em>","home.products.lead":"\u6bcf\u4e00\u6b3e\u90fd\u53ef\u72ec\u7acb\u4f7f\u7528\uff0c\u4e5f\u5171\u4eab\u540c\u4e00\u5957\u672c\u5730\u4f18\u5148\u7406\u5ff5\uff1a\u6a21\u578b\u53ef\u66ff\u6362\u3001\u6570\u636e\u4e0d\u79bb\u673a\u3001\u6838\u5fc3\u80fd\u529b\u5f00\u653e\u3002","home.allProducts":"\u67e5\u770b\u5168\u90e8\u4ea7\u54c1",
-      "p1.tag":"\u672c\u5730\u4f18\u5148\u7684 AI \u529e\u516c\u7a7a\u95f4","p1.desc":"\u5bf9\u8bdd\u3001\u6587\u6863\u3001\u8868\u683c\u3001\u6f14\u793a\u3001\u683c\u5f0f\u8f6c\u6362\u3001OCR \u4e0e\u6570\u636e\u5e93\u5206\u6790\uff0c\u6536\u8fdb\u4e00\u4e2a\u8f7b\u91cf\u5de5\u4f5c\u53f0\u3002\u63a5\u5165 Ollama / LM Studio \u6216\u4e91\u7aef\u6a21\u578b\uff0c\u5185\u5bb9\u9ed8\u8ba4\u7559\u5728\u672c\u5730 SQLite\u3002","p1.f1":"\u5bcc\u6587\u6863 + AI \u5199\u4f5c","p1.f2":"\u8868\u683c\u516c\u5f0f\u5f15\u64ce","p1.f3":"\u539f\u751f PPTX \u5bfc\u51fa","p1.f4":"9 \u79cd\u683c\u5f0f\u6279\u91cf\u8f6c\u6362","p1.f5":"\u591a\u8bed\u8a00 OCR","p1.f6":"Text-to-SQL \u5206\u6790","p1.cta":"\u67e5\u770b\u5b8c\u6574\u80fd\u529b",
-      "p2.tag":"\u60ac\u6d6e\u5728\u684c\u9762\u8fb9\u7f18\u7684\u5de5\u5177\u5c42","p2.desc":"\u4e00\u4e2a\u901a\u900f\u7684\u80f6\u56ca\u5f0f\u60ac\u6d6e\u7a97\u3002\u5a92\u4f53\u63a7\u5236\u3001\u7cfb\u7edf\u72b6\u6001\u3001\u526a\u8d34\u677f\u3001\u7b14\u8bb0\u4e0e\u4e13\u6ce8\u8ba1\u65f6\u2014\u2014\u5c31\u5728\u4f60\u5de5\u4f5c\u7684\u5730\u65b9\u3002Tauri + Rust\uff0c\u8f7b\u91cf\u8de8\u5e73\u53f0\u3002","p2.f1":"\u6b63\u5728\u64ad\u653e + \u6b4c\u8bcd","p2.f2":"\u7cfb\u7edf\u76d1\u63a7","p2.f3":"\u526a\u8d34\u677f\u5386\u53f2","p2.f4":"\u756a\u8304\u949f","p2.f5":"\u7b14\u8bb0 / \u6587\u4ef6","p2.f6":"4 \u79cd\u8bed\u8a00","p2.cta":"\u4e86\u89e3 Island",
-      "p3.tag":"\u4e3a AI \u5de5\u4f5c\u6d41\u800c\u751f\u7684\u7f16\u8f91\u5668\u5185\u6838","p3.desc":"\u57fa\u4e8e VS Code OSS \u7684\u72ec\u7acb\u53d1\u884c\u7248\u3002\u719f\u6089\u7684\u7f16\u8f91\u4f53\u9a8c\uff0c\u628a\u672c\u5730\u6a21\u578b\u3001\u4ee3\u7801\u7406\u89e3\u4e0e\u5b89\u5168\u8fb9\u754c\u505a\u8fdb\u5185\u6838\u2014\u2014\u800c\u4e0d\u662f\u5916\u6302\u63d2\u4ef6\u3002","p3.f1":"VS Code OSS \u5e95\u5ea7","p3.f2":"\u672c\u5730\u6a21\u578b\u5bf9\u8bdd","p3.f3":"Agent / MCP \u5c31\u7eea","p3.f4":"\u4ee3\u7801\u5e93\u7d22\u5f15","p3.f5":"\u53ef\u5ba1\u8ba1\u8fb9\u754c","p3.f6":"\u63d2\u4ef6\u6269\u5c55","p3.cta":"\u67e5\u770b\u8def\u7ebf\u56fe",
-      "license.commercial":"\u53ef\u5546\u7528\u6388\u6743","license.free":"\u5f00\u6e90\u514d\u8d39","license.open":"\u5f00\u653e\u5916\u58f3",
-      "home.arch.kicker":"\u6280\u672f\u67b6\u6784","home.arch.title":"\u4e0d\u662f\u5957\u58f3\u804a\u5929\u6846\uff0c<br><em>\u662f\u4e00\u5957\u672c\u5730\u5de5\u5177\u6808\u3002</em>","home.arch.lead":"\u4ece\u6a21\u578b\u63a5\u5165\u5230\u6587\u4ef6\u5904\u7406\uff0c\u5173\u952e\u80fd\u529b\u90fd\u5728\u672c\u673a\u5b8c\u6210\u3002\u4e91\u7aef\u53ea\u662f\u53ef\u9009\u9879\uff0c\u4e0d\u662f\u524d\u63d0\u3002","home.arch.cta":"\u8fdb\u5165\u5b9e\u9a8c\u5ba4",
-      "l3.desc":"Workspace / Island / IDE \u2014\u2014 \u4e09\u79cd\u754c\u9762\uff0c\u4e00\u5957\u7406\u5ff5\u3002","l2.desc":"MCP \u5de5\u5177\u3001\u6587\u4ef6\u7ba1\u7ebf\u3001OCR\u3001\u516c\u5f0f\u5f15\u64ce\u3001Text-to-SQL\u3002","l1.desc":"\u672c\u5730\u4e0e\u4e91\u7aef\u6a21\u578b\uff0c\u5171\u7528\u4e00\u5957\u8c03\u7528\u8fb9\u754c\u3002","l0.desc":"SQLite\u3001\u6587\u4ef6\u7cfb\u7edf\u3001\u7cfb\u7edf API\u3002\u6570\u636e\u9ed8\u8ba4\u4e0d\u51fa\u672c\u673a\u3002",
-      "home.principles.kicker":"\u8bbe\u8ba1\u539f\u5219","home.principles.title":"\u5148\u628a\u8fb9\u754c\u753b\u6e05\u695a\uff0c<br><em>\u518d\u5199\u529f\u80fd\u3002</em>","home.principles.lead":"\u6211\u4eec\u4e0d\u5728\u4ea4\u4ed8\u4ef7\u503c\u4e4b\u524d\u5148\u8981\u4e00\u4e2a\u4e91\u8d26\u53f7\u3002\u6570\u636e\u3001\u6a21\u578b\u3001\u5f00\u653e\u6027\u7684\u8fb9\u754c\u5148\u884c\u3002",
-      "pr1.t":"\u672c\u5730\u4f18\u5148","pr1.d":"\u9ed8\u8ba4\u5199\u5165\u672c\u5730 SQLite \u4e0e\u6587\u4ef6\u7cfb\u7edf\u3002\u540c\u6b65\u662f\u53ef\u9009\u9879\uff0c\u4e0d\u662f\u524d\u63d0\u3002","pr2.t":"\u6a21\u578b\u4e2d\u7acb","pr2.d":"Ollama\u3001LM Studio \u4e0e\u4e91\u7aef API \u5171\u7528\u4e00\u5957\u8c03\u7528\u5c42\uff0c\u968f\u65f6\u5207\u6362\uff0c\u4e0d\u91cd\u5199\u5de5\u4f5c\u6d41\u3002","pr3.t":"\u5f00\u653e\u5185\u6838","pr3.d":"\u6bcf\u6761\u4ea7\u54c1\u7ebf\u90fd\u6709\u53ef\u5ba1\u8ba1\u7684\u5f00\u6e90\u5e95\u5ea7\uff0c\u8bb8\u53ef\u5199\u5728\u4ed3\u5e93\u91cc\u3002","pr4.t":"\u96f6\u9065\u6d4b","pr4.d":"\u4e0d\u91c7\u96c6\u884c\u4e3a\u6570\u636e\uff0c\u4e0d\u505a\u8d26\u53f7\u7ed1\u5b9a\uff0c\u4e0d\u628a\u4f7f\u7528\u8fc7\u7a0b\u53d8\u6210\u53ef\u552e\u8d44\u4ea7\u3002",
-      "home.roadmap.kicker":"\u8def\u7ebf\u56fe","home.roadmap.title":"\u63a5\u4e0b\u6765\u7684\u4e09\u4e2a\u5b9e\u9a8c\u3002","home.roadmap.lead":"\u4e0d\u505a\u53d1\u5e03\u8868\u6f14\u3002\u6bcf\u4e2a\u627f\u8bfa\u53ef\u9a8c\u8bc1\u65f6\u518d\u4ea4\u4ed8\uff0c\u72b6\u6001\u5bf9\u5e94\u771f\u5b9e\u4ed3\u5e93\u8fdb\u5c55\u3002",
-      "r1.d":"\u56db\u8bed\u8a00\u754c\u9762\u3001\u8c46\u5305\u8bed\u97f3\u3001\u5b8c\u6574\u8de8\u5e73\u53f0\u5a92\u4f53\u5c42\u4e0e\u6b4c\u8bcd\u540c\u6b65\u3002","r2.t":"CitrusTerm \u534f\u4f5c","r2.d":"\u5b9e\u65f6\u534f\u4f5c\u7f16\u8f91\u4e0e MCP \u63d2\u4ef6\u4e2d\u5fc3\uff0c\u540c\u65f6\u4fdd\u6301\u672c\u5730\u4f18\u5148\u540c\u6b65\u3002","r3.t":"\u4e0b\u4e00\u4ee3 IDE \u5bbf\u4e3b","r3.d":"\u66f4\u8f7b\u7684\u7f16\u8f91\u5668\u5f62\u6001\uff1aRust \u5185\u6838\u5b9e\u9a8c\u4e0e Tauri \u5bbf\u4e3b\u3002",
-      "home.cta.title":"\u5728\u4f60\u7684\u673a\u5668\u4e0a\uff0c<br>\u5f00\u59cb\u4e0b\u4e00\u6b21 AI \u5b9e\u9a8c\u3002","home.cta.lead":"\u4e0b\u8f7d\u53d1\u5e03\u7248\u3001\u9605\u8bfb\u6e90\u7801\uff0c\u6216\u4e0e\u6211\u4eec\u8ba8\u8bba\u5546\u4e1a\u6388\u6743\u4e0e OEM \u5408\u4f5c\u3002\u4e0d\u9700\u8981\u6ce8\u518c\u8d26\u53f7\uff0c\u4e5f\u6ca1\u6709\u9065\u6d4b\u6570\u636e\u3002","home.cta.contact":"\u8054\u7cfb\u5b9e\u9a8c\u5ba4",
-      "products.h1":"\u9009\u62e9\u4f60\u8fdb\u5165<br><span class=\"accent\">\u672c\u5730\u667a\u80fd</span>\u7684\u65b9\u5f0f\u3002","products.lead":"\u4ece\u529e\u516c\u7a7a\u95f4\u5230\u684c\u9762\u5c42\uff0c\u518d\u5230\u7f16\u8f91\u5668\u5185\u6838\u2014\u2014\u6bcf\u4e00\u6b3e\u4ea7\u54c1\u90fd\u53ef\u4ee5\u5355\u72ec\u4f7f\u7528\uff0c\u4e5f\u53ef\u4ee5\u5171\u4eab\u540c\u4e00\u5957\u6a21\u578b\u4e0e\u672c\u5730\u6570\u636e\u7b56\u7565\u3002\u6ca1\u6709\u6346\u7ed1\u8d26\u53f7\uff0c\u6ca1\u6709\u5f3a\u5236\u8ba2\u9605\u3002",
-      "lab.h1":"\u5c0f\u56e2\u961f\uff0c\u957f\u5468\u671f\uff0c<br><span class=\"accent\">\u505a\u7559\u5728\u672c\u5730\u7684\u8f6f\u4ef6</span>\u3002",
-      "contact.h1":"\u628a\u60f3\u6cd5\u5e26\u6765\uff0c<br><span class=\"accent\">\u6211\u4eec\u4e00\u8d77\u6253\u78e8</span>\u3002",
-      "footer.products":"\u4ea7\u54c1","footer.lab":"\u5b9e\u9a8c\u5ba4","footer.connect":"\u8054\u7cfb","footer.note":"\u4e3a\u60f3\u8981 AI \u80fd\u529b\u3001\u53c8\u4e0d\u60f3\u4ea4\u51fa\u63a7\u5236\u6743\u7684\u4eba\u800c\u9020\u3002","footer.bottom":"\u672c\u5730\u4f18\u5148\u3002\u5f00\u653e\u5185\u6838\u3002\u6570\u636e\u5728\u4f60\u673a\u5668\u4e0a\u3002",
-      "copy":"\u590d\u5236","copied":"\u5df2\u590d\u5236","copyfail":"\u590d\u5236\u5931\u8d25","form.required":"\u8bf7\u5148\u586b\u5199\u5fc5\u586b\u5b57\u6bb5\u3002","form.sending":"\u6b63\u5728\u6253\u5f00\u90ae\u4ef6\u5ba2\u6237\u7aef\u2026 \u5982\u672a\u81ea\u52a8\u6253\u5f00\uff0c\u8bf7\u76f4\u63a5\u53d1\u9001\u81f3 "
+      "skip":"跳到主要内容",
+      "nav.home":"首页","nav.products":"产品","nav.lab":"实验室","nav.contact":"关于与联系","nav.get":"获取产品",
+      "menu.tag":"本地优先 · 零遥测",
+      "topbar.home.title":"CitrusTerm Island v1.4.0 已发布","topbar.home.sub":"Windows · Linux · macOS","topbar.home.cta":"查看更新 →",
+      "topbar.products.title":"三款产品均提供开源内核","topbar.products.sub":"AGPL-3.0 · Apache-2.0 · MIT","topbar.products.cta":"获取产品 →",
+      "topbar.lab.title":"研究与原则，公开透明","topbar.lab.sub":"本地优先 · 开放内核","topbar.lab.cta":"阅读架构 →",
+      "topbar.contact.title":"开放商业授权咨询","topbar.contact.sub":"闭源分发 · OEM 定制 · 生态集成","topbar.contact.cta":"发送邮件 →",
+      "hero.tag":"本地优先 AI 工具栈",
+      "hero.h1a":"智能，","hero.h1b":"不必上云",
+      "hero.sub":"CitrusTerm Lab 构建一套本地优先的 AI 工具栈：一个 AI 办公空间、一块桌面灵动岛、一个 AI 原生编辑器内核。<b>模型由你选择，数据留在你的机器上。</b>",
+      "hero.cta1":"探索产品","hero.cta2":"进入实验室",
+      "hero.m1":"共享一套本地内核","hero.m2":"默认不经过服务器","hero.m3":"本地与云端模型自由切换",
+      "stat.1":"产品线","stat.2":"文件格式","stat.3":"OCR 语言","stat.4":"数据库",
+      "home.products.kicker":"产品矩阵","home.products.title":"三款产品。<br><em>一套本地栈。</em>","home.products.lead":"每一款都可独立使用，也共享同一套本地优先理念：模型可替换、数据不离机、核心能力开放。","home.allProducts":"查看全部产品",
+      "p1.tag":"本地优先的 AI 办公空间","p1.desc":"对话、文档、表格、演示、格式转换、OCR 与数据库分析，收进一个轻量工作台。接入 Ollama / LM Studio 或云端模型，内容默认留在本地 SQLite。","p1.f1":"富文档 + AI 写作","p1.f2":"表格公式引擎","p1.f3":"原生 PPTX 导出","p1.f4":"9 种格式批量转换","p1.f5":"多语言 OCR","p1.f6":"Text-to-SQL 分析","p1.cta":"查看完整能力",
+      "p2.tag":"悬浮在桌面边缘的工具层","p2.desc":"一个通透的胶囊式悬浮窗。媒体控制、系统状态、剪贴板、笔记与专注计时——就在你工作的地方。Tauri + Rust，轻量跨平台。","p2.f1":"正在播放 + 歌词","p2.f2":"系统监控","p2.f3":"剪贴板历史","p2.f4":"番茄钟","p2.f5":"笔记 / 文件","p2.f6":"4 种语言","p2.cta":"了解 Island",
+      "p3.tag":"为 AI 工作流而生的编辑器内核","p3.desc":"基于 VS Code OSS 的独立发行版。熟悉的编辑体验，把本地模型、代码理解与安全边界做进内核——而不是外挂插件。","p3.f1":"VS Code OSS 底座","p3.f2":"本地模型对话","p3.f3":"Agent / MCP 就绪","p3.f4":"代码库索引","p3.f5":"可审计边界","p3.f6":"插件扩展","p3.cta":"查看路线图",
+      "license.commercial":"可商用授权","license.free":"开源免费","license.open":"开放外壳",
+      "home.arch.kicker":"技术架构","home.arch.title":"不是套壳聊天框，<br><em>是一套本地工具栈。</em>","home.arch.lead":"从模型接入到文件处理，关键能力都在本机完成。云端只是可选项，不是前提。","home.arch.cta":"进入实验室",
+      "l3.desc":"Workspace / Island / IDE —— 三种界面，一套理念。","l2.desc":"MCP 工具、文件管线、OCR、公式引擎、Text-to-SQL。","l1.desc":"本地与云端模型，共用一套调用边界。","l0.desc":"SQLite、文件系统、系统 API。数据默认不出本机。",
+      "home.principles.kicker":"设计原则","home.principles.title":"先把边界画清楚，<br><em>再写功能。</em>","home.principles.lead":"我们不在交付价值之前先要一个云账号。数据、模型、开放性的边界先行。",
+      "pr1.t":"本地优先","pr1.d":"默认写入本地 SQLite 与文件系统。同步是可选项，不是前提。","pr2.t":"模型中立","pr2.d":"Ollama、LM Studio 与云端 API 共用一套调用层，随时切换，不重写工作流。","pr3.t":"开放内核","pr3.d":"每条产品线都有可审计的开源底座，许可写在仓库里。","pr4.t":"零遥测","pr4.d":"不采集行为数据，不做账号绑定，不把使用过程变成可售资产。",
+      "home.roadmap.kicker":"路线图","home.roadmap.title":"接下来的三个实验。","home.roadmap.lead":"不做发布表演。每个承诺可验证时再交付，状态对应真实仓库进展。",
+      "r1.d":"四语言界面、豆包语音、完整跨平台媒体层与歌词同步。","r2.t":"CitrusTerm 协作","r2.d":"实时协作编辑与 MCP 插件中心，同时保持本地优先同步。","r3.t":"下一代 IDE 宿主","r3.d":"更轻的编辑器形态：Rust 内核实验与 Tauri 宿主。",
+      "home.cta.title":"在你的机器上，<br>开始下一次 AI 实验。","home.cta.lead":"下载发布版、阅读源码，或与我们讨论商业授权与 OEM 合作。不需要注册账号，也没有遥测数据。","home.cta.contact":"联系实验室",
+      "products.h1":"选择你进入<br><span class=\"accent\">本地智能</span>的方式。","products.lead":"从办公空间到桌面层，再到编辑器内核——每一款产品都可以单独使用，也可以共享同一套模型与本地数据策略。没有捆绑账号，没有强制订阅。",
+      "lab.h1":"小团队，长周期，<br><span class=\"accent\">做留在本地的软件</span>。",
+      "contact.h1":"把想法带来，<br><span class=\"accent\">我们一起打磨</span>。",
+      "footer.products":"产品","footer.lab":"实验室","footer.connect":"联系","footer.note":"为想要 AI 能力、又不想交出控制权的人而造。","footer.bottom":"本地优先。开放内核。数据在你机器上。",
+      "copy":"复制","copied":"已复制","copyfail":"复制失败","form.required":"请先填写必填字段。","form.sending":"正在打开邮件客户端… 如未自动打开，请直接发送至 ",
+      "lang.label":"语言"
+    },
+    ja: {
+      "skip":"本文へスキップ",
+      "nav.home":"ホーム","nav.products":"製品","nav.lab":"ラボ","nav.contact":"概要・連絡","nav.get":"製品を入手",
+      "menu.tag":"ローカル優先 · テレメトリなし",
+      "topbar.home.title":"CitrusTerm Island v1.4.0 リリース","topbar.home.sub":"Windows · Linux · macOS","topbar.home.cta":"更新内容を見る →",
+      "topbar.products.title":"オープンソースのコアを提供","topbar.products.sub":"AGPL-3.0 · Apache-2.0 · MIT","topbar.products.cta":"製品を入手 →",
+      "topbar.lab.title":"研究と原則を公開","topbar.lab.sub":"ローカル優先 · オープンコア","topbar.lab.cta":"アーキテクチャを読む →",
+      "topbar.contact.title":"商用ライセンスのご相談受付中","topbar.contact.sub":"クローズド配布 · OEM · 連携","topbar.contact.cta":"メールを送る →",
+      "hero.tag":"LOCAL-FIRST AI TOOLING",
+      "hero.h1a":"インテリジェンスを、","hero.h1b":"クラウドなしで",
+      "hero.sub":"CitrusTerm Lab はローカルファーストの AI ツールスタックを構築します。AI ワークスペース、デスクトップアイランド、AI ネイティブなエディタコア。<b>モデルは自分で選び、データは手元のマシンに残ります。</b>",
+      "hero.cta1":"製品を見る","hero.cta2":"ラボへ",
+      "hero.m1":"共通のローカルコア","hero.m2":"デフォルトでサーバー不要","hero.m3":"ローカル/クラウドモデルを自由に切替",
+      "stat.1":"製品ライン","stat.2":"ファイル形式","stat.3":"OCR 言語","stat.4":"データベース",
+      "home.products.kicker":"PRODUCT MATRIX","home.products.title":"3つの製品。<br><em>1つのローカルスタック。</em>","home.products.lead":"それぞれ単独で使え、同じローカルファーストの理念を共有します。モデルは差し替え可能、データは端末内、コアはオープン。","home.allProducts":"すべての製品を見る",
+      "p1.tag":"ローカルファースト AI ワークスペース","p1.desc":"チャット、文書、表計算、スライド、変換、OCR、DB分析を1つの軽量ワークスペースに。Ollama / LM Studio やクラウドモデルに接続。データは既定でローカル SQLite に保存。","p1.f1":"リッチ文書 + AI 執筆","p1.f2":"表計算数式エンジン","p1.f3":"ネイティブ PPTX 出力","p1.f4":"9形式の一括変換","p1.f5":"多言語 OCR","p1.f6":"Text-to-SQL 分析","p1.cta":"全機能を見る",
+      "p2.tag":"デスクトップの端に浮かぶツール層","p2.desc":"邪魔にならない透明なカプセル。メディア操作、システム状態、クリップボード、メモ、集中タイマー。Tauri + Rust で軽量・クロスプラットフォーム。","p2.f1":"再生中 + 歌詞","p2.f2":"システムモニター","p2.f3":"クリップボード履歴","p2.f4":"ポモドーロ","p2.f5":"メモ / ファイル","p2.f6":"4言語","p2.cta":"Island を見る",
+      "p3.tag":"AI ワークフローのためのエディタコア","p3.desc":"VS Code OSS ベースの独立ディストリビューション。ローカルモデル、コード理解、安全な境界をプラグインではなくコアに組み込みます。","p3.f1":"VS Code OSS ベース","p3.f2":"ローカルモデルチャット","p3.f3":"Agent / MCP 対応","p3.f4":"コードベース索引","p3.f5":"監査可能な境界","p3.f6":"拡張機能","p3.cta":"ロードマップを見る",
+      "license.commercial":"商用ライセンス","license.free":"無料オープンソース","license.open":"オープンシェル",
+      "home.arch.kicker":"ARCHITECTURE","home.arch.title":"チャットのラッパーではなく。<br><em>ローカルツールスタック。</em>","home.arch.lead":"モデル接続からファイル処理まで、重要な処理は手元のマシンで完結。クラウドは任意です。","home.arch.cta":"ラボへ",
+      "l3.desc":"Workspace / Island / IDE — 3つのインターフェース、1つの哲学。","l2.desc":"MCPツール、ファイルパイプライン、OCR、数式エンジン、Text-to-SQL。","l1.desc":"ローカルとクラウドのモデルを1つの呼び出し境界で。","l0.desc":"SQLite、ファイルシステム、システムAPI。データは既定で外部に出ません。",
+      "home.principles.kicker":"PRINCIPLES","home.principles.title":"まず境界を引く。<br><em>それから機能を作る。</em>","home.principles.lead":"価値を届ける前にクラウドアカウントを求めません。データ・モデル・オープン性の境界が先です。",
+      "pr1.t":"ローカルファースト","pr1.d":"書き込みは既定でローカル SQLite とファイルシステムへ。同期は任意です。","pr2.t":"モデル中立","pr2.d":"Ollama、LM Studio、クラウド API を1つの呼び出し層で。いつでも切替可能。","pr3.t":"オープンコア","pr3.d":"各製品に監査可能なオープン基盤。ライセンスはリポジトリに明記。","pr4.t":"テレメトリゼロ","pr4.d":"行動追跡なし、アカウント強制なし、利用を資産化しません。",
+      "home.roadmap.kicker":"ROADMAP","home.roadmap.title":"次の3つの実験。","home.roadmap.lead":"発表パフォーマンスはしません。検証可能になったら出荷します。",
+      "r1.d":"4言語UI、Doubao音声、完全なクロスプラットフォームメディア層と歌詞同期。","r2.t":"CitrusTerm コラボレーション","r2.d":"リアルタイム共同編集とMCPプラグインハブ。ローカルファースト同期を維持。","r3.t":"次世代IDEホスト","r3.d":"より軽量なエディタ形態：Rustコア実験とTauriホスト。",
+      "home.cta.title":"次のAI実験を、<br>自分のマシンで。","home.cta.lead":"リリースをダウンロード、ソースを読む、またはライセンス・OEMを相談。登録不要、テレメトリなし。","home.cta.contact":"ラボに連絡",
+      "products.h1":"<span class=\"accent\">ローカルAI</span>への<br>入り方を選ぶ。","products.lead":"ワークスペースからデスクトップ層、エディタコアまで。単独でも、同じモデルとローカルデータでも使えます。",
+      "lab.h1":"小さなチーム、長い視野。<br><span class=\"accent\">ローカルに残るソフトを作る</span>。",
+      "contact.h1":"アイデアを持ってきてください。<br><span class=\"accent\">一緒に磨きましょう</span>。",
+      "footer.products":"製品","footer.lab":"ラボ","footer.connect":"連絡","footer.note":"AIの力を得ながら、コントロールを手放さない人のために。","footer.bottom":"ローカルファースト。オープンコア。データはあなたのマシンに。",
+      "copy":"コピー","copied":"コピーしました","copyfail":"コピー失敗","form.required":"必須項目を入力してください。","form.sending":"メールクライアントを開いています… 開かない場合は直接こちらへ：",
+      "lang.label":"言語"
+    },
+    es: {
+      "skip":"Saltar al contenido",
+      "nav.home":"Inicio","nav.products":"Productos","nav.lab":"Laboratorio","nav.contact":"Acerca y contacto","nav.get":"Obtener apps",
+      "menu.tag":"LOCAL PRIMERO · SIN TELEMETRÍA",
+      "topbar.home.title":"CitrusTerm Island v1.4.0 ya está disponible","topbar.home.sub":"Windows · Linux · macOS","topbar.home.cta":"Ver novedades →",
+      "topbar.products.title":"Núcleos de código abierto disponibles","topbar.products.sub":"AGPL-3.0 · Apache-2.0 · MIT","topbar.products.cta":"Obtener apps →",
+      "topbar.lab.title":"Investigación y principios, en abierto","topbar.lab.sub":"Local-first · Núcleo abierto","topbar.lab.cta":"Leer la arquitectura →",
+      "topbar.contact.title":"Abiertos a consultas de licencia","topbar.contact.sub":"Distribución cerrada · OEM · Integraciones","topbar.contact.cta":"Enviar correo →",
+      "hero.tag":"LOCAL-FIRST AI TOOLING",
+      "hero.h1a":"Inteligencia,","hero.h1b":"sin la nube",
+      "hero.sub":"CitrusTerm Lab crea una pila de herramientas de IA local-first: un espacio de trabajo IA, una isla de escritorio y un núcleo de editor nativo de IA. <b>Tú eliges el modelo. Tus datos se quedan en tu máquina.</b>",
+      "hero.cta1":"Explorar productos","hero.cta2":"Entrar al laboratorio",
+      "hero.m1":"Un núcleo local compartido","hero.m2":"Sin servidor por defecto","hero.m3":"Cambia modelos locales y en la nube",
+      "stat.1":"LÍNEAS DE PRODUCTO","stat.2":"FORMATOS DE ARCHIVO","stat.3":"IDIOMAS OCR","stat.4":"BASES DE DATOS",
+      "home.products.kicker":"MATRIZ DE PRODUCTOS","home.products.title":"Tres productos.<br><em>Una pila local.</em>","home.products.lead":"Cada uno funciona por separado y comparte la misma idea local-first: modelos intercambiables, datos en tu equipo, núcleo abierto.","home.allProducts":"Ver todos los productos",
+      "p1.tag":"Un espacio de trabajo IA local-first","p1.desc":"Chat, documentos, hojas, diapositivas, conversión, OCR y análisis de bases de datos en un espacio ligero. Conecta Ollama / LM Studio o modelos en la nube. Todo queda en SQLite local por defecto.","p1.f1":"Documentos ricos + escritura IA","p1.f2":"Motor de fórmulas","p1.f3":"Exportación PPTX nativa","p1.f4":"Conversión por lotes (9 formatos)","p1.f5":"OCR multilingüe","p1.f6":"Análisis Text-to-SQL","p1.cta":"Ver capacidades",
+      "p2.tag":"Una capa de herramientas en el borde del escritorio","p2.desc":"Una cápsula translúcida que no estorba. Controles multimedia, estado del sistema, portapapeles, notas y temporizador. Tauri + Rust, ligero y multiplataforma.","p2.f1":"Reproduciendo + letras","p2.f2":"Monitor del sistema","p2.f3":"Historial del portapapeles","p2.f4":"Pomodoro","p2.f5":"Notas / archivos","p2.f6":"4 idiomas","p2.cta":"Conocer Island",
+      "p3.tag":"Un núcleo de editor para flujos con IA","p3.desc":"Una distribución independiente sobre VS Code OSS. Edición familiar con modelos locales, comprensión de código y límites de seguridad en el núcleo, no como un plugin.","p3.f1":"Base VS Code OSS","p3.f2":"Chat con modelo local","p3.f3":"Listo para Agent / MCP","p3.f4":"Índice del código","p3.f5":"Límites auditables","p3.f6":"Extensiones","p3.cta":"Ver la hoja de ruta",
+      "license.commercial":"Licencia comercial","license.free":"Gratis y de código abierto","license.open":"Shell abierto",
+      "home.arch.kicker":"ARQUITECTURA","home.arch.title":"No es un envoltorio de chat.<br><em>Es una pila local.</em>","home.arch.lead":"Del modelo al procesamiento de archivos, lo importante ocurre en tu máquina. La nube es opcional.","home.arch.cta":"Entrar al laboratorio",
+      "l3.desc":"Workspace / Island / IDE — tres interfaces, una filosofía.","l2.desc":"Herramientas MCP, pipeline de archivos, OCR, motor de fórmulas, Text-to-SQL.","l1.desc":"Modelos locales y en la nube tras un mismo límite de llamada.","l0.desc":"SQLite, sistema de archivos, APIs del sistema. Tus datos no salen por defecto.",
+      "home.principles.kicker":"PRINCIPIOS","home.principles.title":"Traza el límite primero.<br><em>Luego construye.</em>","home.principles.lead":"No pedimos una cuenta en la nube antes de entregar valor. Los límites de datos, modelos y apertura van primero.",
+      "pr1.t":"Local-first","pr1.d":"Las escrituras van a SQLite local y al sistema de archivos por defecto. La sincronización es opcional.","pr2.t":"Neutralidad de modelo","pr2.d":"Ollama, LM Studio y APIs en la nube comparten una capa. Cambia cuando quieras.","pr3.t":"Núcleo abierto","pr3.d":"Cada línea tiene una base abierta auditable. Las licencias están en el repositorio.","pr4.t":"Cero telemetría","pr4.d":"Sin rastreo, sin cuentas obligatorias, sin convertir tu uso en un activo.",
+      "home.roadmap.kicker":"HOJA DE RUTA","home.roadmap.title":"Los próximos tres experimentos.","home.roadmap.lead":"Sin teatro de lanzamientos. Cada promesa se entrega cuando es verificable.",
+      "r1.d":"UI en 4 idiomas, voz Doubao, capa multimedia completa y sincronización de letras.","r2.t":"Colaboración CitrusTerm","r2.d":"Edición colaborativa en tiempo real y hub de plugins MCP, manteniendo la sincronización local-first.","r3.t":"Próximo host IDE","r3.d":"Una forma de editor más ligera: experimentos de núcleo en Rust y host Tauri.",
+      "home.cta.title":"Ejecuta tu próximo experimento de IA,<br>en tu propia máquina.","home.cta.lead":"Descarga una versión, lee el código o háblanos de licencias y OEM. Sin registro. Sin telemetría.","home.cta.contact":"Contactar al laboratorio",
+      "products.h1":"Elige tu camino hacia<br><span class=\"accent\">la IA local</span>.","products.lead":"Del espacio de trabajo a la capa de escritorio y al núcleo del editor: usa cada producto por separado o comparte los mismos modelos y datos locales.",
+      "lab.h1":"Un equipo pequeño, horizonte largo,<br><span class=\"accent\">software que se queda en local</span>.",
+      "contact.h1":"Trae la idea.<br><span class=\"accent\">La construiremos bien</span>.",
+      "footer.products":"Productos","footer.lab":"Laboratorio","footer.connect":"Contacto","footer.note":"Hecho para quienes quieren el poder de la IA sin ceder el control.","footer.bottom":"Local-first. Núcleo abierto. Tus datos, tu máquina.",
+      "copy":"Copiar","copied":"Copiado","copyfail":"Error al copiar","form.required":"Por favor completa los campos obligatorios.","form.sending":"Abriendo tu cliente de correo… Si no ocurre nada, escribe a ",
+      "lang.label":"Idioma"
     }
   };
 
-  function getLang() { try { return localStorage.getItem('ct-lang') || 'en'; } catch(e) { return 'en'; } }
-  function applyLang(lang) {
-    var dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.documentElement.setAttribute('data-lang', lang);
-    $$('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if (dict[k]!=null) el.textContent=dict[k]; });
-    $$('[data-i18n-html]').forEach(function(el){ var k=el.getAttribute('data-i18n-html'); if (dict[k]!=null) el.innerHTML=dict[k]; });
-    $$('[data-i18n-placeholder]').forEach(function(el){ var k=el.getAttribute('data-i18n-placeholder'); if (dict[k]!=null) el.setAttribute('placeholder', dict[k]); });
-    $$('[data-i18n-aria]').forEach(function(el){ var k=el.getAttribute('data-i18n-aria'); if (dict[k]!=null) el.setAttribute('aria-label', dict[k]); });
-    // Generic per-element translation: data-en / data-zh (text) or data-en-html / data-zh-html (html)
-    $$('[data-en]').forEach(function(el){ var v = el.getAttribute(lang==='zh' ? 'data-zh' : 'data-en'); if (v!=null) el.textContent=v; });
-    $$('[data-en-html]').forEach(function(el){ var v = el.getAttribute(lang==='zh' ? 'data-zh-html' : 'data-en-html'); if (v!=null) el.innerHTML=v; });
-    $$('[data-en-placeholder]').forEach(function(el){ var v = el.getAttribute(lang==='zh' ? 'data-zh-placeholder' : 'data-en-placeholder'); if (v!=null) el.setAttribute('placeholder', v); });
-    $$('[data-en-aria]').forEach(function(el){ var v = el.getAttribute(lang==='zh' ? 'data-zh-aria' : 'data-en-aria'); if (v!=null) el.setAttribute('aria-label', v); });
-    $$('[data-lang-opt]').forEach(function(el){ el.classList.toggle('is-active', el.getAttribute('data-lang-opt')===lang); });
-    var t=$('[data-lang-toggle]'); if (t) t.setAttribute('aria-pressed', String(lang==='zh'));
-    try { localStorage.setItem('ct-lang', lang); } catch(e) {}
+  function getLang() {
+    try {
+      var v = localStorage.getItem("ct-lang") || "en";
+      return LANG_CODES.indexOf(v) !== -1 ? v : "en";
+    } catch (e) { return "en"; }
   }
+
+  function getAttrName(base, lang) {
+    // base like "data-foo" -> "data-foo" for en? no. we use data-en / data-zh / data-ja / data-es
+    // base is the suffix: "" for text, "-html", "-placeholder", "-aria"
+    return "data-" + lang + (base || "");
+  }
+
+  function applyLang(lang) {
+    if (LANG_CODES.indexOf(lang) === -1) lang = "en";
+    var dict = I18N[lang] || I18N.en;
+    var htmlLang = { en: "en", zh: "zh-CN", ja: "ja", es: "es" }[lang] || "en";
+    doc.documentElement.lang = htmlLang;
+    doc.documentElement.setAttribute("data-lang", lang);
+
+    // key-based translations
+    $$("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      var v = dict[k] != null ? dict[k] : (I18N.en[k] != null ? I18N.en[k] : null);
+      if (v != null) el.textContent = v;
+    });
+    $$("[data-i18n-html]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-html");
+      var v = dict[k] != null ? dict[k] : (I18N.en[k] != null ? I18N.en[k] : null);
+      if (v != null) el.innerHTML = v;
+    });
+    $$("[data-i18n-placeholder]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      var v = dict[k] != null ? dict[k] : (I18N.en[k] != null ? I18N.en[k] : null);
+      if (v != null) el.setAttribute("placeholder", v);
+    });
+    $$("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria");
+      var v = dict[k] != null ? dict[k] : (I18N.en[k] != null ? I18N.en[k] : null);
+      if (v != null) el.setAttribute("aria-label", v);
+    });
+
+    // per-element translations: data-en / data-zh / data-ja / data-es (+ -html/-placeholder/-aria)
+    function applyPerElement(attrBase, setter) {
+      // elements that have any of the lang attrs for this base
+      var selector = LANG_CODES.map(function (c) { return "[" + getAttrName(attrBase, c) + "]"; }).join(",");
+      $$(selector).forEach(function (el) {
+        var v = el.getAttribute(getAttrName(attrBase, lang));
+        if (v == null) v = el.getAttribute(getAttrName(attrBase, "en"));
+        if (v != null) setter(el, v);
+      });
+    }
+    applyPerElement("", function (el, v) { el.textContent = v; });
+    applyPerElement("-html", function (el, v) { el.innerHTML = v; });
+    applyPerElement("-placeholder", function (el, v) { el.setAttribute("placeholder", v); });
+    applyPerElement("-aria", function (el, v) { el.setAttribute("aria-label", v); });
+
+    // sync selectors / toggles
+    $$("[data-lang-select]").forEach(function (sel) { sel.value = lang; });
+    $$("[data-lang-opt]").forEach(function (el) { el.classList.toggle("is-active", el.getAttribute("data-lang-opt") === lang); });
+    var toggle = $("[data-lang-toggle]");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(lang !== "en"));
+      toggle.textContent = (lang === "en" ? "中文" : "EN");
+    }
+
+    try { localStorage.setItem("ct-lang", lang); } catch (e) {}
+  }
+
   applyLang(getLang());
-  $$('[data-lang-toggle]').forEach(function(btn){ btn.addEventListener('click', function(){ applyLang(getLang()==='en'?'zh':'en'); }); });
-  window.__ctI18n = { getLang:getLang, t:function(k){ var d=I18N[getLang()]||I18N.en; return d[k]||(I18N.en[k]||k); } };
+
+  // legacy toggle (kept for safety)
+  $$("[data-lang-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyLang(getLang() === "en" ? "zh" : "en"); });
+  });
+  // language selector
+  $$("[data-lang-select]").forEach(function (sel) {
+    sel.addEventListener("change", function () { applyLang(sel.value); });
+  });
+
+  window.__ctI18n = { getLang: getLang, t: function (k) { var d = I18N[getLang()] || I18N.en; return d[k] || (I18N.en[k] || k); }, langs: LANGS };
 
   /* ---------- current year ---------- */
   $$("[data-year]").forEach(function (el) {
@@ -251,34 +387,6 @@
     }
   }
 
-  /* ---------- orbital parallax ---------- */
-  var orb = $(".orb");
-  var hero = $(".hero");
-  if (orb && hero && finePointer && !reduceMotion) {
-    var ticking = false;
-    var px = 0;
-    var py = 0;
-
-    hero.addEventListener("pointermove", function (e) {
-      var rect = hero.getBoundingClientRect();
-      px = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      py = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(function () {
-          orb.style.setProperty("--px", px.toFixed(3));
-          orb.style.setProperty("--py", py.toFixed(3));
-          ticking = false;
-        });
-      }
-    });
-
-    hero.addEventListener("pointerleave", function () {
-      orb.style.setProperty("--px", "0");
-      orb.style.setProperty("--py", "0");
-    });
-  }
-
   /* ---------- gallery ---------- */
   var galleryStage = $("[data-gallery-stage]");
   var thumbs = $$("[data-gallery-thumb]");
@@ -300,7 +408,7 @@
         var preload = new Image();
         preload.onload = function () {
           stageImg.src = src;
-          stageImg.alt = label + " — CitrusTerm Island 界面";
+          stageImg.alt = label + " - CitrusTerm Island";
           stageImg.style.opacity = "1";
         };
         preload.src = src;
@@ -371,14 +479,14 @@
       var value = btn.getAttribute("data-copy");
       var original = btn.textContent;
       var done = function () {
-        btn.textContent = (window.__ctI18n?window.__ctI18n.t('copied'):'Copied');
+        btn.textContent = (window.__ctI18n ? window.__ctI18n.t("copied") : "Copied");
         window.setTimeout(function () {
           btn.textContent = original;
         }, 1800);
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(value).then(done).catch(function () {
-          btn.textContent = (window.__ctI18n?window.__ctI18n.t('copyfail'):'Copy failed');
+          btn.textContent = (window.__ctI18n ? window.__ctI18n.t("copyfail") : "Copy failed");
         });
       } else {
         var ta = doc.createElement("textarea");
@@ -392,7 +500,7 @@
           doc.execCommand("copy");
           done();
         } catch (err) {
-          btn.textContent = (window.__ctI18n?window.__ctI18n.t('copyfail'):'Copy failed');
+          btn.textContent = (window.__ctI18n ? window.__ctI18n.t("copyfail") : "Copy failed");
         }
         doc.body.removeChild(ta);
       }
@@ -431,7 +539,7 @@
     });
   }
 
-  /* ---------- contact form → mailto ---------- */
+  /* ---------- contact form -> mailto ---------- */
   var form = $("[data-contact-form]");
   if (form) {
     var statusEl = $("[data-form-status]");
@@ -443,7 +551,7 @@
       if (!form.reportValidity()) {
         if (statusEl) {
           statusEl.classList.add("is-error");
-          statusEl.textContent = (window.__ctI18n?window.__ctI18n.t('form.required'):'Please fill in the required fields.');
+          statusEl.textContent = (window.__ctI18n ? window.__ctI18n.t("form.required") : "Please fill in the required fields.");
         }
         return;
       }
@@ -452,34 +560,26 @@
       var name = String(data.get("name") || "").trim();
       var email = String(data.get("email") || "").trim();
       var org = String(data.get("org") || "").trim();
-      var topic = String(data.get("topic") || "项目咨询");
+      var topic = String(data.get("topic") || "Inquiry");
       var message = String(data.get("message") || "").trim();
 
-      var subject = "[CitrusTerm Lab] " + topic + " — " + name;
+      var subject = "[CitrusTerm Lab] " + topic + " - " + name;
       var body =
-        "姓名： " +
-        name +
-        "\n邮箱： " +
-        email +
-        "\n组织： " +
-        (org || "—") +
-        "\n主题： " +
-        topic +
-        "\n\n" +
-        message +
-        "\n\n— 来自 CitrusTerm Lab 网站";
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nOrganization: " + (org || "-") +
+        "\nTopic: " + topic +
+        "\n\n" + message +
+        "\n\n- Sent from CitrusTerm Lab website";
 
       var mailto =
-        "mailto:" +
-        recipient +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
 
       if (statusEl) {
         statusEl.classList.remove("is-error");
-        statusEl.textContent = (window.__ctI18n?window.__ctI18n.t('form.sending'):'Opening your mail client… If nothing happens, email ') + recipient + ".";
+        statusEl.textContent = (window.__ctI18n ? window.__ctI18n.t("form.sending") : "Opening your mail client... If nothing happens, email ") + recipient + ".";
       }
 
       window.setTimeout(function () {

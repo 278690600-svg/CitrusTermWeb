@@ -17,7 +17,7 @@
 <body data-page="home">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <div class="topbar" role="region" aria-label="Site announcement" data-en-aria="Site announcement" data-zh-aria="????">
+  <div class="topbar" role="region" aria-label="Site announcement" data-en-aria="Site announcement" data-zh-aria="????" data-ja-aria="????????" data-es-aria="Anuncio del sitio">
     <div class="container topbar-inner">
       <div class="topbar-note">
         <span class="dot" aria-hidden="true"></span>
@@ -27,7 +27,7 @@
       </div>
       <div class="topbar-actions">
         <span>LOCAL-FIRST · ZERO TELEMETRY</span>
-        <button class="topbar-close" type="button" aria-label="Dismiss announcement" data-en-aria="Dismiss announcement" data-zh-aria="????">?</button>
+        <button class="topbar-close" type="button" aria-label="Dismiss announcement" data-en-aria="Dismiss announcement" data-zh-aria="????" data-ja-aria="????????" data-es-aria="Cerrar anuncio">?</button>
       </div>
     </div>
   </div>
@@ -42,7 +42,7 @@
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation" data-en-aria="Primary navigation" data-zh-aria="???">
+      <nav class="nav-links" aria-label="Primary navigation" data-en-aria="Primary navigation" data-zh-aria="???" data-ja-aria="??????????" data-es-aria="Navegaci?n principal">
         <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
         <a href="products.html" data-nav="products" data-i18n="nav.products">Products</a>
         <a href="lab.html" data-nav="lab" data-i18n="nav.lab">Lab</a>
@@ -50,7 +50,16 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="topbar-close" type="button" aria-label="Dismiss announcement" data-en-aria="Dismiss announcement" data-zh-aria="????">?</button>
+        <label class="lang-switch">
+          <span class="lang-switch-label sr-only" data-i18n="lang.label">Language</span>
+          <select class="lang-select" data-lang-select aria-label="Language" data-en-aria="Language" data-zh-aria="语言" data-ja-aria="言語" data-es-aria="Idioma">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="ja">日本語</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <button class="topbar-close" type="button" aria-label="Dismiss announcement" data-en-aria="Dismiss announcement" data-zh-aria="????" data-ja-aria="????????" data-es-aria="Cerrar anuncio" data-ja-aria="????????" data-es-aria="Cerrar anuncio">?</button>
         <a class="icon-btn" href="https://github.com/278690600-svg" target="_blank" rel="noopener" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
         </a>
@@ -58,7 +67,7 @@
           <span data-i18n="nav.get">Get the apps</span>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-en-aria="Open menu" data-zh-aria="????">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-en-aria="Open menu" data-zh-aria="????" data-ja-aria="???????" data-es-aria="Abrir men?">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -66,13 +75,13 @@
   </header>
 
   <div class="mobile-panel" id="mobileMenu" inert>
-    <nav aria-label="Mobile navigation" data-en-aria="Mobile navigation" data-zh-aria="????">
+    <nav aria-label="Mobile navigation" data-en-aria="Mobile navigation" data-zh-aria="????" data-ja-aria="???????????" data-es-aria="Navegaci?n m?vil">
       <a href="index.html" data-nav="home"><small>01</small><span data-i18n="nav.home">Home</span></a>
       <a href="products.html" data-nav="products"><small>02</small><span data-i18n="nav.products">Products</span></a>
       <a href="lab.html" data-nav="lab"><small>03</small><span data-i18n="nav.lab">Lab</span></a>
       <a href="contact.html" data-nav="contact"><small>04</small><span data-i18n="nav.contact">About &amp; Contact</span></a>
     </nav>
-    <div class="mobile-panel-foot" role="region" aria-label="Menu footer" data-en-aria="Menu footer" data-zh-aria="????">
+    <div class="mobile-panel-foot" role="region" aria-label="Menu footer" data-en-aria="Menu footer" data-zh-aria="????" data-ja-aria="????????" data-es-aria="Pie del men?">
       <span>LOCAL-FIRST · ZERO TELEMETRY</span>
       <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GITHUB ↗</a>
     </div>
@@ -272,7 +281,7 @@
         <div class="statement reveal">
           <h2 data-en-html="AI power should feel like a tool you own ? <br><b>fast, private, and always there.</b>" data-zh-html="?????????????<b>?????????????</b>">AI power should feel like a tool you own ? <br><b>fast, private, and always there.</b></h2>
           <p>
-            <span data-en="From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work." data-zh="<span data-en="From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work." data-zh="??????????????????????????????????????????????">From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work.</span>">From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work.</span>
+            <span data-en="From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work." data-en="From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work." data-zh="从你坐下的那一刻到交付第一行代码——三款产品共享同一套本地优先核心，各自解决工作中的不同层面。">From the moment you sit down to the first line you ship ? three products share one local-first core, each solving a different layer of the work.</span>
           </p>
         </div>
 
@@ -642,7 +651,7 @@
         <div class="footer-brand">
           <a class="brand" href="index.html">
             <img src="assets/img/mark.svg" alt="" width="38" height="38">
-            <span class="brand-name"><b>CitrusTerm</b><span data-en="EN / ??" data-zh="?? / EN">EN / ??</span>
+            <span class="brand-name"><b>CitrusTerm</b><span data-en="EN / 中文" data-zh="中文 / EN">EN / 中文</span>
         </div>
 
         <div class="footer-col">
@@ -650,37 +659,37 @@
           <a href="products.html#citrusterm">CitrusTerm</a>
           <a href="products.html#island">CitrusTerm Island</a>
           <a href="products.html#ide">CitrusTerm IDE</a>
-          <span>? <span data-year>2026</span> CITRUSTERM LAB ? <span data-en="All rights reserved" data-zh="??????">All rights reserved</span></span>
+          <span>? <span data-year>2026</span> CITRUSTERM LAB ? <span data-en="All rights reserved" data-zh="保留所有权利">All rights reserved</span></span>
         </div>
 
         <div class="footer-col">
           <h3 data-i18n="footer.lab">Laboratory</h3>
-          <a href="lab.html" data-en="Architecture" data-zh="????">Architecture</a>
-          <a href="lab.html#stack" data-en="Stack" data-zh="???">Stack</a>
-          <a href="lab.html#opensource" data-en="Open source &amp; licenses" data-zh="?????">Open source &amp; licenses</a>
-          <a href="lab.html#faq" data-en="FAQ" data-zh="????">FAQ</a>
+          <a href="lab.html" data-en="Architecture" data-zh="技术架构">Architecture</a>
+          <a href="lab.html#stack" data-en="Stack" data-zh="技术栈">Stack</a>
+          <a href="lab.html#opensource" data-en="Open source &amp; licenses" data-zh="开源与许可">Open source &amp; licenses</a>
+          <a href="lab.html#faq" data-en="FAQ" data-zh="常见问题">FAQ</a>
         </div>
 
         <div class="footer-col footer-col--last">
           <h3 data-i18n="footer.connect">Connect</h3>
-          <a href="contact.html" data-en="Contact &amp; partnerships" data-zh="?????">Contact &amp; partnerships</a>
+          <a href="contact.html" data-en="Contact &amp; partnerships" data-zh="联系与合作">Contact &amp; partnerships</a>
           <a href="mailto:278690600@qq.com">278690600@qq.com</a>
           <a href="https://github.com/278690600-svg" target="_blank" rel="noopener">GitHub ↗</a>
-          <span data-en="EN / ??" data-zh="?? / EN">EN / ??</span>
+          <span data-en="EN / 中文" data-zh="中文 / EN">EN / 中文</span>
         </div>
       </div>
 
       <div class="footer-word" aria-hidden="true">CITRUSTERM</div>
 
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> CITRUSTERM LAB ? <span data-en="All rights reserved" data-zh="??????">All rights reserved</span></span>
+        <span>© <span data-year>2026</span> CITRUSTERM LAB ? <span data-en="All rights reserved" data-zh="保留所有权利">All rights reserved</span></span>
         <div class="footer-legal">
           <span>AGPL-3.0</span>
           <span>Apache-2.0</span>
           <span>MIT</span>
-          <a href="contact.html" data-en="Commercial license" data-zh="????">Commercial license</a>
+          <a href="contact.html" data-en="Commercial license" data-zh="商业授权">Commercial license</a>
         </div>
-        <span data-en="DESIGNED FOR THE MACHINE YOU OWN" data-zh="??????????">DESIGNED FOR THE MACHINE YOU OWN</span>
+        <span data-en="DESIGNED FOR THE MACHINE YOU OWN" data-zh="为你拥有的机器而设计">DESIGNED FOR THE MACHINE YOU OWN</span>
       </div>
     </div>
   </footer>
